@@ -35,7 +35,7 @@ export function MobileQuickBar() {
         const anyVisible = Array.from(visibleMap.values()).some(Boolean);
         setHiddenBySection(anyVisible);
       },
-      { threshold: 0.05 }
+      { threshold: 0 }
     );
 
     targets.forEach((el) => observer.observe(el));
