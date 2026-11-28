@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
@@ -7,7 +8,6 @@ import {
   getProjectBySlug,
   projects,
 } from "@/config/projects";
-import { NativeProjectPoster } from "@/components/work/NativeProjectPoster";
 
 interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
@@ -60,22 +60,17 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   return (
     <>
       <section className="bg-cream text-charcoal border-b border-charcoal/20">
-        <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:px-12">
+        <div className="mx-auto max-w-[1440px] px-4 pt-8 pb-12 sm:px-8 sm:pt-14 sm:pb-16 lg:px-12">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-charcoal/70 hover:text-crimson transition-colors mb-8"
+            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-charcoal/75 hover:text-crimson transition-colors mb-6"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>BACK TO ALL WORK</span>
+            <span>Back to Our Work</span>
           </Link>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-5 font-mono text-xs uppercase tracking-[0.16em]">
-            <div className="flex items-center gap-3">
-              <span className="text-crimson font-medium">{project.id}</span>
-              <span className="text-charcoal/30">/</span>
-              <span className="text-charcoal/80">{project.category}</span>
-            </div>
-
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4 font-mono text-xs uppercase tracking-[0.14em]">
+            <span className="text-crimson">{project.category}</span>
             <span
               className={`border px-2.5 py-1 text-[11px] ${
                 isArchitecture
@@ -87,12 +82,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </span>
           </div>
 
-          <h1 className="font-display text-[clamp(3.25rem,8vw,7.5rem)] leading-[0.88] tracking-[-0.02em] uppercase text-charcoal max-w-5xl">
+          <h1 className="font-display text-[clamp(2.5rem,7.5vw,7rem)] leading-[0.9] tracking-[-0.02em] uppercase text-charcoal max-w-5xl">
             {project.title}
           </h1>
 
-          <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-charcoal/80">
+          <div className="mt-5 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <p className="max-w-2xl text-[15px] sm:text-lg leading-relaxed text-charcoal/80">
               {project.description}
             </p>
 
@@ -101,48 +96,89 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2 border border-crimson bg-crimson px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-cream transition-colors hover:bg-burgundy hover:border-burgundy"
+                className="inline-flex w-full sm:w-fit min-h-[48px] items-center justify-center gap-2 border border-crimson bg-crimson px-6 py-3 text-sm font-medium text-cream transition-colors hover:bg-burgundy hover:border-burgundy"
               >
-                <span>Visit Live Website</span>
+                <span>Visit Website</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             )}
           </div>
 
-          {/* Native HTML/CSS/SVG Poster with High-DPI Screenshot */}
-          <div className="mt-10 group">
-            <NativeProjectPoster project={project} priority isWide />
+          {/* High-Resolution Screenshot Frame */}
+          <div className="mt-8 sm:mt-10 border border-charcoal/25 bg-charcoal">
+            <div className="flex items-center justify-between bg-charcoal px-3 py-2.5 border-b border-cream/10">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-crimson" />
+                <span className="h-2.5 w-2.5 rounded-full bg-rose" />
+                <span className="h-2.5 w-2.5 rounded-full bg-cream/60" />
+              </div>
+              <span className="mx-auto truncate max-w-[75%] font-mono text-[10px] sm:text-xs text-cream/80">
+                {project.browserLabel}
+              </span>
+              <span className="w-6" aria-hidden="true" />
+            </div>
+
+            {project.image && !isArchitecture ? (
+              <div className="relative w-full aspect-video bg-offwhite overflow-hidden">
+                <Image
+                  src={project.image}
+                  alt={`${project.title} live website screenshot`}
+                  width={project.imageWidth}
+                  height={project.imageHeight}
+                  quality={95}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1440px) 92vw, 1344px"
+                  priority
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            ) : (
+              <div className="w-full bg-[#131110] text-cream p-6 sm:p-10 space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream/15 pb-4">
+                  <span className="font-sans text-base sm:text-lg font-medium text-cream">
+                    Smart Cafe Suite — Contactless Ordering &amp; Kitchen Display
+                  </span>
+                  <span className="border border-amber-400/40 px-2.5 py-1 font-mono text-xs text-amber-300">
+                    Architecture Preview
+                  </span>
+                </div>
+                <p className="max-w-2xl text-sm sm:text-base text-cream/80 leading-relaxed">
+                  Guests scan table-specific QR codes to browse menus and
+                  submit orders directly to a real-time Kitchen Display System
+                  (KDS) with automated KOT generation.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       <section className="bg-cream text-charcoal border-b border-charcoal/20">
-        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-24 lg:px-12">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-8 space-y-10">
+        <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20 lg:px-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-8 space-y-8 sm:space-y-10">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-crimson mb-3">
-                  01 / PROJECT OVERVIEW
-                </p>
-                <p className="text-base sm:text-lg leading-relaxed text-charcoal/85">
+                <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-crimson mb-3">
+                  Project Overview
+                </h2>
+                <p className="text-[15px] sm:text-lg leading-relaxed text-charcoal/85">
                   {project.overview}
                 </p>
               </div>
 
-              <div className="border-t border-dashed border-charcoal/25 pt-8">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-crimson mb-3">
-                  02 / BUSINESS CHALLENGE
-                </p>
-                <p className="text-base leading-relaxed text-charcoal/80">
+              <div className="border-t border-dashed border-charcoal/25 pt-7">
+                <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-crimson mb-3">
+                  Challenge
+                </h2>
+                <p className="text-[15px] sm:text-base leading-relaxed text-charcoal/80">
                   {project.challenge}
                 </p>
               </div>
 
-              <div className="border-t border-dashed border-charcoal/25 pt-8">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-crimson mb-3">
-                  03 / {isArchitecture ? "PROPOSED ARCHITECTURE" : "IMPLEMENTED SOLUTION"}
-                </p>
-                <p className="text-base leading-relaxed text-charcoal/80">
+              <div className="border-t border-dashed border-charcoal/25 pt-7">
+                <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-crimson mb-3">
+                  Solution
+                </h2>
+                <p className="text-[15px] sm:text-base leading-relaxed text-charcoal/80">
                   {project.solution}
                 </p>
               </div>
@@ -150,34 +186,34 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               {isArchitecture && (
                 <div
                   id="architecture"
-                  className="border border-charcoal/25 bg-offwhite p-6 sm:p-8 space-y-6"
+                  className="border border-charcoal/25 bg-offwhite p-5 sm:p-8 space-y-5"
                 >
                   <div className="border-b border-dashed border-charcoal/25 pb-3">
-                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-burgundy">
+                    <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-burgundy">
                       System Architecture
-                    </p>
+                    </h2>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     {[
                       {
                         step: "01",
-                        title: "TABLE QR SCAN",
-                        desc: "Instant zero-install digital menu per table",
+                        title: "Table QR Scan",
+                        desc: "Zero-install digital menu per table",
                       },
                       {
                         step: "02",
-                        title: "ORDER PAYLOAD",
+                        title: "Order Payload",
                         desc: "Validated items sent via API & WebSockets",
                       },
                       {
                         step: "03",
-                        title: "KITCHEN DISPLAY",
+                        title: "Kitchen Display",
                         desc: "Live KDS queue & automated KOT tickets",
                       },
                       {
                         step: "04",
-                        title: "STATUS SYNC",
+                        title: "Status Sync",
                         desc: "Real-time preparation & billing updates",
                       },
                     ].map((node) => (
@@ -186,12 +222,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                         className="border border-charcoal/20 bg-cream p-4"
                       >
                         <span className="font-mono text-[11px] text-crimson">
-                          [{node.step}]
+                          {node.step}
                         </span>
-                        <h3 className="mt-2 font-display text-xl uppercase text-charcoal">
+                        <h3 className="mt-1.5 font-display text-xl uppercase text-charcoal">
                           {node.title}
                         </h3>
-                        <p className="mt-1.5 text-xs leading-relaxed text-charcoal/75">
+                        <p className="mt-1 text-xs leading-relaxed text-charcoal/75">
                           {node.desc}
                         </p>
                       </div>
@@ -200,15 +236,15 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 </div>
               )}
 
-              <div className="border-t border-dashed border-charcoal/25 pt-8">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-burgundy mb-4">
-                  04 / MAIN FEATURES
-                </p>
+              <div className="border-t border-dashed border-charcoal/25 pt-7">
+                <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-burgundy mb-4">
+                  Key Features
+                </h2>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {project.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-2.5 text-sm sm:text-base text-charcoal/85"
+                      className="flex items-start gap-2.5 text-[15px] sm:text-base text-charcoal/85"
                     >
                       <Check
                         className="mt-1 h-4 w-4 shrink-0 text-crimson"
@@ -223,14 +259,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
             <aside className="lg:col-span-4 space-y-6">
               <div className="border border-charcoal/25 bg-offwhite p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-burgundy mb-4">
-                  TECHNOLOGY STACK
-                </p>
+                <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-burgundy mb-4">
+                  Technologies Used
+                </h2>
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-xs uppercase text-charcoal border border-charcoal/25 bg-cream px-3 py-1.5"
+                      className="font-mono text-xs text-charcoal border border-charcoal/25 bg-cream px-3 py-1.5"
                     >
                       {tech}
                     </span>
@@ -243,26 +279,23 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-between border border-charcoal bg-cream px-5 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-charcoal hover:border-crimson hover:text-crimson transition-colors"
+                  className="flex w-full min-h-[48px] items-center justify-between border border-charcoal bg-cream px-5 py-3 text-sm font-medium text-charcoal hover:border-crimson hover:text-crimson transition-colors"
                 >
-                  <span>Visit Live Website</span>
+                  <span>Visit Website</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
 
               <div className="border border-crimson bg-crimson p-6 text-cream">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cream/80 mb-2">
-                  START A SIMILAR PROJECT
-                </p>
-                <p className="font-display text-3xl uppercase leading-tight mb-5">
-                  NEED A TAILORED {project.title}?
-                </p>
+                <h2 className="font-display text-2xl sm:text-3xl uppercase leading-tight mb-5">
+                  {project.ctaHeading}
+                </h2>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 border border-cream bg-cream px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-crimson hover:bg-burgundy hover:text-cream hover:border-burgundy transition-colors"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 border border-cream bg-cream px-5 py-2.5 text-sm font-medium text-crimson hover:bg-burgundy hover:text-cream hover:border-burgundy transition-colors"
                 >
-                  <span>START A SIMILAR PROJECT</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Start a Similar Project</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </aside>
@@ -271,18 +304,18 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       </section>
 
       <section className="bg-cream text-charcoal border-b border-charcoal/20">
-        <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {prev && (
               <Link
                 href={prev.caseStudyUrl}
-                className="group border border-charcoal/25 p-6 transition-colors hover:border-crimson"
+                className="group border border-charcoal/25 p-5 sm:p-6 transition-colors hover:border-crimson"
               >
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-charcoal/65 group-hover:text-crimson">
+                <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-charcoal/65 group-hover:text-crimson">
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>PREVIOUS PROJECT</span>
+                  <span>Previous Project</span>
                 </span>
-                <p className="mt-2 font-display text-3xl uppercase text-charcoal group-hover:text-crimson transition-colors">
+                <p className="mt-2 font-display text-2xl sm:text-3xl uppercase text-charcoal group-hover:text-crimson transition-colors">
                   {prev.title}
                 </p>
               </Link>
@@ -291,13 +324,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {next && (
               <Link
                 href={next.caseStudyUrl}
-                className="group border border-charcoal/25 p-6 text-left sm:text-right transition-colors hover:border-crimson"
+                className="group border border-charcoal/25 p-5 sm:p-6 text-left sm:text-right transition-colors hover:border-crimson"
               >
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-charcoal/65 group-hover:text-crimson">
-                  <span>NEXT PROJECT</span>
+                <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-charcoal/65 group-hover:text-crimson">
+                  <span>Next Project</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
-                <p className="mt-2 font-display text-3xl uppercase text-charcoal group-hover:text-crimson transition-colors">
+                <p className="mt-2 font-display text-2xl sm:text-3xl uppercase text-charcoal group-hover:text-crimson transition-colors">
                   {next.title}
                 </p>
               </Link>

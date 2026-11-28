@@ -5,12 +5,12 @@ const WHATSAPP_MESSAGE = encodeURIComponent(
 export const siteConfig = {
   name: "DIGITORA",
   description:
-    "DIGITORA provides website development, web design, AI automation, AI chatbots, SEO and custom software solutions for businesses.",
+    "DIGITORA offers website development, web design, AI automation, chatbot development, SEO and custom software solutions for businesses.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : "https://digitora.studio"),
+      : "https://digitoraproducts.vercel.app"),
   email: "digitoraproducts@gmail.com",
   emailHref: "mailto:digitoraproducts@gmail.com",
   phone: "+91 8160925636",

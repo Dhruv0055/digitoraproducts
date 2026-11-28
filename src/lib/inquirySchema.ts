@@ -33,7 +33,7 @@ export const inquirySchema = z.object({
   fullName: z
     .string()
     .trim()
-    .min(2, "Please enter your full name (at least 2 characters).")
+    .min(2, "Please enter your full name.")
     .max(120, "Name is too long."),
   email: z
     .string()
@@ -43,8 +43,13 @@ export const inquirySchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(6, "Please enter a valid phone or WhatsApp number.")
-    .max(30, "Phone number is too long."),
+    .max(40, "Phone number is too long.")
+    .refine(
+      (val) => val.length === 0 || /^[+\d\s().-]{6,40}$/.test(val),
+      "Please enter a valid phone number."
+    )
+    .optional()
+    .default(""),
   companyName: z
     .string()
     .trim()
@@ -59,7 +64,7 @@ export const inquirySchema = z.object({
   description: z
     .string()
     .trim()
-    .min(10, "Please share a brief description of your project (at least 10 characters).")
+    .min(10, "Please share a brief description of your project.")
     .max(4000, "Description must be under 4000 characters."),
   websiteUrl: z.string().max(0, "Invalid submission.").optional().default(""),
 });

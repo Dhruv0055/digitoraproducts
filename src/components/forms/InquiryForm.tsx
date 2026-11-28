@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Loader2 } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Loader2 } from "lucide-react";
 import {
   BUDGET_OPTIONS_INR,
   BUDGET_OPTIONS_USD,
@@ -17,11 +17,12 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [companyName, setCompanyName] = useState("");
   const [selectedServices, setSelectedServices] = useState<string[]>(defaultServices);
+  const [description, setDescription] = useState("");
+  const [showOptional, setShowOptional] = useState(false);
+  const [companyName, setCompanyName] = useState("");
   const [currency, setCurrency] = useState<"INR" | "USD">("INR");
   const [budget, setBudget] = useState("Not sure yet");
-  const [description, setDescription] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -124,9 +125,9 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
     return (
       <div
         role="status"
-        className="border border-cream bg-burgundy/50 p-8 sm:p-10 text-cream"
+        className="border border-cream bg-burgundy/50 p-6 sm:p-10 text-cream"
       >
-        <h3 className="font-display text-4xl uppercase tracking-tight mb-3">
+        <h3 className="font-display text-3xl sm:text-4xl uppercase tracking-tight mb-3">
           INQUIRY SENT
         </h3>
         <p className="text-base leading-relaxed text-cream/90 mb-6">
@@ -135,7 +136,7 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="border border-cream px-5 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-cream hover:bg-cream hover:text-crimson transition-colors"
+          className="min-h-[44px] border border-cream px-5 py-2.5 text-sm font-medium text-cream hover:bg-cream hover:text-crimson transition-colors"
         >
           Send another inquiry
         </button>
@@ -144,7 +145,7 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-8 text-cream">
+    <form onSubmit={handleSubmit} noValidate className="space-y-6 text-cream">
       {/* Honeypot */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="websiteUrl">Leave this field empty</label>
@@ -159,11 +160,12 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+      {/* Primary Required & Phone Fields */}
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label
             htmlFor="fullName"
-            className="block text-xs uppercase tracking-[0.14em] text-cream/85 mb-2"
+            className="block text-xs uppercase tracking-[0.12em] text-cream/90 mb-1.5"
           >
             Full Name *
           </label>
@@ -171,14 +173,15 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
             id="fullName"
             name="fullName"
             type="text"
+            autoComplete="name"
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your full name"
-            className="w-full border-b border-cream/55 bg-transparent py-3 text-base text-cream placeholder:text-cream/45 focus:border-cream focus:outline-none"
+            className="w-full min-h-[44px] border-b border-cream/55 bg-transparent py-2.5 text-base text-cream placeholder:text-cream/45 focus:border-cream focus:outline-none"
           />
           {fieldErrors.fullName && (
-            <p className="mt-1.5 text-xs text-cream bg-burgundy/60 px-2 py-1">
+            <p className="mt-1.5 text-xs text-cream bg-burgundy/70 px-2 py-1">
               {fieldErrors.fullName}
             </p>
           )}
@@ -187,7 +190,7 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
         <div>
           <label
             htmlFor="email"
-            className="block text-xs uppercase tracking-[0.14em] text-cream/85 mb-2"
+            className="block text-xs uppercase tracking-[0.12em] text-cream/90 mb-1.5"
           >
             Email Address *
           </label>
@@ -195,65 +198,50 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
             id="email"
             name="email"
             type="email"
+            inputMode="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="w-full border-b border-cream/55 bg-transparent py-3 text-base text-cream placeholder:text-cream/45 focus:border-cream focus:outline-none"
+            className="w-full min-h-[44px] border-b border-cream/55 bg-transparent py-2.5 text-base text-cream placeholder:text-cream/45 focus:border-cream focus:outline-none"
           />
           {fieldErrors.email && (
-            <p className="mt-1.5 text-xs text-cream bg-burgundy/60 px-2 py-1">
+            <p className="mt-1.5 text-xs text-cream bg-burgundy/70 px-2 py-1">
               {fieldErrors.email}
             </p>
           )}
         </div>
 
-        <div>
+        <div className="sm:col-span-2">
           <label
             htmlFor="phone"
-            className="block text-xs uppercase tracking-[0.14em] text-cream/85 mb-2"
+            className="block text-xs uppercase tracking-[0.12em] text-cream/90 mb-1.5"
           >
-            Phone Number *
+            Phone Number (Optional)
           </label>
           <input
             id="phone"
             name="phone"
             type="tel"
-            required
+            inputMode="tel"
+            autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 81609 25636"
-            className="w-full border-b border-cream/55 bg-transparent py-3 text-base text-cream placeholder:text-cream/45 focus:border-cream focus:outline-none"
+            placeholder="+91 81609 25636 or international number"
+            className="w-full min-h-[44px] border-b border-cream/55 bg-transparent py-2.5 text-base text-cream placeholder:text-cream/45 focus:border-cream focus:outline-none"
           />
           {fieldErrors.phone && (
-            <p className="mt-1.5 text-xs text-cream bg-burgundy/60 px-2 py-1">
+            <p className="mt-1.5 text-xs text-cream bg-burgundy/70 px-2 py-1">
               {fieldErrors.phone}
             </p>
           )}
-        </div>
-
-        <div>
-          <label
-            htmlFor="companyName"
-            className="block text-xs uppercase tracking-[0.14em] text-cream/85 mb-2"
-          >
-            Company Name (Optional)
-          </label>
-          <input
-            id="companyName"
-            name="companyName"
-            type="text"
-            value={companyName}
-            onChange={(e) => setCompanyName(e.target.value)}
-            placeholder="Your business name"
-            className="w-full border-b border-cream/55 bg-transparent py-3 text-base text-cream placeholder:text-cream/45 focus:border-cream focus:outline-none"
-          />
         </div>
       </div>
 
       {/* Multi-select Service Required */}
       <div>
-        <span className="block text-xs uppercase tracking-[0.14em] text-cream/85 mb-3">
+        <span className="block text-xs uppercase tracking-[0.12em] text-cream/90 mb-3">
           Service Required *
         </span>
         <div className="flex flex-wrap gap-2">
@@ -265,72 +253,30 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
                 type="button"
                 onClick={() => toggleService(service)}
                 aria-pressed={isSelected}
-                className={`inline-flex items-center gap-1.5 border px-3.5 py-2 text-xs font-medium transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 border px-3.5 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cream ${
                   isSelected
                     ? "border-cream bg-cream text-crimson"
                     : "border-cream/45 bg-transparent text-cream hover:border-cream"
                 }`}
               >
-                {isSelected && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+                {isSelected && <Check className="h-4 w-4" aria-hidden="true" />}
                 <span>{service}</span>
               </button>
             );
           })}
         </div>
         {fieldErrors.services && (
-          <p className="mt-2 text-xs text-cream bg-burgundy/60 px-2 py-1 inline-block">
+          <p className="mt-2 text-xs text-cream bg-burgundy/70 px-2 py-1 inline-block">
             {fieldErrors.services}
           </p>
         )}
-      </div>
-
-      {/* Estimated Budget (Optional) */}
-      <div className="max-w-md">
-        <div className="flex items-center justify-between mb-2">
-          <label
-            htmlFor="budget"
-            className="text-xs uppercase tracking-[0.14em] text-cream/85"
-          >
-            Estimated Budget (Optional)
-          </label>
-          <div className="inline-flex border border-cream/40">
-            {(["INR", "USD"] as const).map((curr) => (
-              <button
-                key={curr}
-                type="button"
-                onClick={() => handleCurrencyChange(curr)}
-                className={`px-2.5 py-0.5 font-mono text-[10px] transition-colors ${
-                  currency === curr
-                    ? "bg-cream text-crimson"
-                    : "text-cream/80 hover:text-cream"
-                }`}
-              >
-                {curr}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <select
-          id="budget"
-          name="budget"
-          value={budget}
-          onChange={(e) => setBudget(e.target.value)}
-          className="w-full border-b border-cream/55 bg-crimson py-3 text-base text-cream focus:border-cream focus:outline-none"
-        >
-          {budgetOptions.map((option) => (
-            <option key={option} value={option} className="bg-burgundy text-cream">
-              {option}
-            </option>
-          ))}
-        </select>
       </div>
 
       {/* Project Details */}
       <div>
         <label
           htmlFor="description"
-          className="block text-xs uppercase tracking-[0.14em] text-cream/85 mb-2"
+          className="block text-xs uppercase tracking-[0.12em] text-cream/90 mb-1.5"
         >
           Project Details *
         </label>
@@ -342,12 +288,97 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Tell us about your project, goals, or requirements..."
-          className="w-full border-b border-cream/55 bg-transparent py-3 text-base text-cream placeholder:text-cream/45 focus:border-cream focus:outline-none"
+          className="w-full border-b border-cream/55 bg-transparent py-2.5 text-base text-cream placeholder:text-cream/45 focus:border-cream focus:outline-none"
         />
         {fieldErrors.description && (
-          <p className="mt-1.5 text-xs text-cream bg-burgundy/60 px-2 py-1">
+          <p className="mt-1.5 text-xs text-cream bg-burgundy/70 px-2 py-1">
             {fieldErrors.description}
           </p>
+        )}
+      </div>
+
+      {/* Collapsible Additional Details (Optional) */}
+      <div className="border-t border-cream/25 pt-4">
+        <button
+          type="button"
+          onClick={() => setShowOptional((prev) => !prev)}
+          aria-expanded={showOptional}
+          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-cream/90 hover:text-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+        >
+          <span>Additional details (optional)</span>
+          {showOptional ? (
+            <ChevronUp className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <ChevronDown className="h-4 w-4" aria-hidden="true" />
+          )}
+        </button>
+
+        {showOptional && (
+          <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="companyName"
+                className="block text-xs uppercase tracking-[0.12em] text-cream/85 mb-1.5"
+              >
+                Company Name (Optional)
+              </label>
+              <input
+                id="companyName"
+                name="companyName"
+                type="text"
+                autoComplete="organization"
+                value={companyName}
+                onChange={(e) => setCompanyName(e.target.value)}
+                placeholder="Your business name"
+                className="w-full min-h-[44px] border-b border-cream/55 bg-transparent py-2.5 text-base text-cream placeholder:text-cream/45 focus:border-cream focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label
+                  htmlFor="budget"
+                  className="text-xs uppercase tracking-[0.12em] text-cream/85"
+                >
+                  Estimated Budget (Optional)
+                </label>
+                <div className="inline-flex border border-cream/40">
+                  {(["INR", "USD"] as const).map((curr) => (
+                    <button
+                      key={curr}
+                      type="button"
+                      onClick={() => handleCurrencyChange(curr)}
+                      className={`px-2.5 py-0.5 font-mono text-[10px] transition-colors ${
+                        currency === curr
+                          ? "bg-cream text-crimson"
+                          : "text-cream/80 hover:text-cream"
+                      }`}
+                    >
+                      {curr}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <select
+                id="budget"
+                name="budget"
+                value={budget}
+                onChange={(e) => setBudget(e.target.value)}
+                className="w-full min-h-[44px] border-b border-cream/55 bg-crimson py-2.5 text-base text-cream focus:border-cream focus:outline-none"
+              >
+                {budgetOptions.map((option) => (
+                  <option
+                    key={option}
+                    value={option}
+                    className="bg-burgundy text-cream"
+                  >
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
         )}
       </div>
 
@@ -364,7 +395,7 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-2 border border-cream bg-cream px-8 py-4 text-sm font-medium text-crimson transition-colors hover:bg-burgundy hover:text-cream hover:border-burgundy disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center gap-2 border border-cream bg-cream px-8 py-3.5 text-base font-medium text-crimson transition-colors hover:bg-burgundy hover:text-cream hover:border-burgundy disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-cream"
         >
           {status === "submitting" ? (
             <>

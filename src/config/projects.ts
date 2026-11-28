@@ -5,13 +5,14 @@ export type WorkFilterCategory =
   | "Custom Software"
   | "Automation";
 
-export type ProjectStatus = "Live Website" | "Architecture Preview";
+export type ProjectStatus = "Live Website" | "Architecture Preview" | "Demonstration";
 
 export interface ProjectItem {
   id: string;
   slug: string;
   title: string;
   subtitle: string;
+  ctaHeading: string;
   category: string;
   posterCategoryLabel: string;
   filterCategories: Exclude<WorkFilterCategory, "All Projects">[];
@@ -45,6 +46,7 @@ export const projects: ProjectItem[] = [
     slug: "jivani-skin-clinic",
     title: "Jivani Skin Clinic",
     subtitle: "CLINICAL WEBSITE PLATFORM",
+    ctaHeading: "Need a similar website?",
     category: "Healthcare / Web Development",
     posterCategoryLabel: "01 / WEB APPLICATION",
     filterCategories: ["Web Development", "Web Design"],
@@ -78,6 +80,7 @@ export const projects: ProjectItem[] = [
     slug: "praval-jewels",
     title: "Praval Jewels",
     subtitle: "LUXURY JEWELLERY WEBSITE",
+    ctaHeading: "Looking to build an online jewellery showcase?",
     category: "Luxury Retail / Web Development",
     posterCategoryLabel: "02 / WEB APPLICATION",
     filterCategories: ["Web Development", "Web Design"],
@@ -111,6 +114,7 @@ export const projects: ProjectItem[] = [
     slug: "ryqon-digitals",
     title: "Ryqon Digitals",
     subtitle: "DIGITAL AGENCY PLATFORM",
+    ctaHeading: "Need a website for your agency?",
     category: "Digital Agency / Web Development",
     posterCategoryLabel: "03 / WEB APPLICATION",
     filterCategories: ["Web Development", "Web Design"],
@@ -144,6 +148,7 @@ export const projects: ProjectItem[] = [
     slug: "mahadev-fitness-gym",
     title: "Mahadev Fitness Gym",
     subtitle: "FITNESS WEBSITE PLATFORM",
+    ctaHeading: "Want a website for your fitness business?",
     category: "Fitness & Wellness / Web Development",
     posterCategoryLabel: "04 / WEB APPLICATION",
     filterCategories: ["Web Development", "Web Design"],
@@ -178,6 +183,7 @@ export const projects: ProjectItem[] = [
     slug: "qr-cafe-dine-management",
     title: "QR Cafe & Dine Management",
     subtitle: "QR ORDERING SYSTEM",
+    ctaHeading: "Need an automated restaurant ordering system?",
     category: "Custom Software / Restaurant Automation",
     posterCategoryLabel: "05 / ARCHITECTURE PREVIEW",
     filterCategories: ["Custom Software", "Automation"],

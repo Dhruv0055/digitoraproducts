@@ -3,7 +3,7 @@ import { Anton, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { MobileQuickBar } from "@/components/layout/MobileQuickBar";
 import { siteConfig } from "@/config/site";
 
 const anton = Anton({
@@ -30,7 +30,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "DIGITORA — Website Development, AI Automation & Digital Solutions",
+    default: "DIGITORA | Website Development & AI Automation Agency",
     template: "%s | DIGITORA",
   },
   description: siteConfig.description,
@@ -51,7 +51,6 @@ export const metadata: Metadata = {
     "Custom software development",
     "AI chatbot development",
     "SEO services",
-    "Digital solutions agency",
     "DIGITORA",
   ],
   openGraph: {
@@ -59,7 +58,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "DIGITORA — Website Development, AI Automation & Digital Solutions",
+    title: "DIGITORA | Website Development & AI Automation Agency",
     description: siteConfig.description,
     images: [
       {
@@ -72,7 +71,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DIGITORA — Website Development, AI Automation & Digital Solutions",
+    title: "DIGITORA | Website Development & AI Automation Agency",
     description: siteConfig.description,
     images: ["/images/brand/digitora-logo.png"],
   },
@@ -96,13 +95,14 @@ export default function RootLayout({
     telephone: siteConfig.phone,
     sameAs: [siteConfig.social.instagramUrl],
     serviceType: [
-      "AI Automation",
-      "AI Chatbot Development",
       "Website Development",
       "Web Design & UI/UX",
-      "Custom Software Development",
+      "AI Automation",
+      "AI Chatbots & Agents",
       "SEO Services",
+      "Custom Software Development",
       "Branding & Creative Design",
+      "Maintenance & Support",
     ],
   };
 
@@ -117,9 +117,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <Navbar />
-        <main className="flex-1 pt-20">{children}</main>
+        <main className="flex-1 pt-16 md:pt-20">{children}</main>
         <Footer />
-        <WhatsAppButton />
+        <MobileQuickBar />
       </body>
     </html>
   );
