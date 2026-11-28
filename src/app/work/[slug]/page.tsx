@@ -274,21 +274,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 </div>
               </div>
 
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex w-full min-h-[48px] items-center justify-between border border-charcoal bg-cream px-5 py-3 text-sm font-medium text-charcoal hover:border-crimson hover:text-crimson transition-colors"
-                >
-                  <span>Visit Website</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              )}
-
               <div className="border border-crimson bg-crimson p-6 text-cream">
                 <h2 className="font-display text-2xl sm:text-3xl uppercase leading-tight mb-5">
-                  {project.ctaHeading}
+                  NEED A SIMILAR SOLUTION?
                 </h2>
                 <Link
                   href="/contact"
