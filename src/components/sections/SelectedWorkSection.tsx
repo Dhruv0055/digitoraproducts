@@ -1,103 +1,95 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { projects } from "@/config/projects";
-import { ProjectPosterCard } from "@/components/work/ProjectPosterCard";
-
-gsap.registerPlugin(ScrollTrigger);
-
-const EDITORIAL_SPANS = [
-  { span: "lg:col-span-7", isWide: true },
-  { span: "lg:col-span-5 lg:mt-14", isWide: false },
-  { span: "lg:col-span-5 lg:mt-12", isWide: false },
-  { span: "lg:col-span-7", isWide: true },
-  { span: "lg:col-span-10 lg:col-start-2 lg:mt-4", isWide: true },
-];
 
 export function SelectedWorkSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const featuredProjects = projects.filter((p) => p.featured);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add(
-        "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          const items = gsap.utils.toArray<HTMLElement>(".work-project-item");
-          items.forEach((item, index) => {
-            const text = item.querySelector(".work-text-reveal");
-            if (text) {
-              gsap.from(text, {
-                y: 16,
-                opacity: 0,
-                duration: 0.5,
-                delay: (index % 2) * 0.08,
-                ease: "power3.out",
-                clearProps: "transform,opacity",
-                scrollTrigger: {
-                  trigger: item,
-                  start: "top 85%",
-                  once: true,
-                },
-              });
-            }
-          });
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const featured = projects.filter((p) => p.featured).slice(0, 4);
 
   return (
     <section
       id="work"
-      ref={sectionRef}
-      className="bg-cream text-charcoal border-b border-charcoal/20"
+      className="relative z-10 border-b border-studio-line/70 py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-        <div className="flex flex-col justify-between gap-4 border-b border-charcoal/25 pb-8 mb-10 sm:mb-14 lg:flex-row lg:items-end">
-          <div>
-            <h2 className="font-display text-[clamp(2.25rem,7vw,6.75rem)] leading-[0.9] tracking-[-0.02em] uppercase text-charcoal">
-              SELECTED <span className="text-crimson">WORK</span>
-            </h2>
-            <p className="mt-3 max-w-xl text-[15px] sm:text-base text-charcoal/80">
-              A selection of websites, digital experiences, and custom systems
-              built around real business needs.
-            </p>
-          </div>
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+        <ScrollReveal
+          variant="fade-up"
+          className="text-center max-w-2xl mx-auto mb-14 space-y-3"
+        >
+          <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-mint">
+            <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_10px_#98f99f]" />
+            Selected Work
+          </p>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text">
+            Digital systems shipped for{" "}
+            <span className="text-mint">real businesses.</span>
+          </h2>
+          <p className="text-sm sm:text-base text-studio-muted">
+            Websites, custom software, and AI automation pipelines built to
+            convert and scale.
+          </p>
+        </ScrollReveal>
 
+        <ScrollReveal
+          variant="fade-up"
+          staggerSelector=".work-card"
+          className="grid grid-cols-1 gap-6 md:grid-cols-2"
+        >
+          {featured.map((project) => (
+            <Link
+              key={project.slug}
+              href={`/work/${project.slug}`}
+              className="work-card group flex flex-col overflow-hidden rounded-2xl border border-studio-line bg-surface/90 transition-all duration-300 hover:-translate-y-1.5 hover:border-mint/50 hover:shadow-[0_20px_55px_rgba(0,0,0,0.5)]"
+            >
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-obsidian">
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover brightness-90 transition-transform duration-500 group-hover:scale-[1.03] group-hover:brightness-100"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center font-mono text-xs uppercase tracking-widest text-mint/70">
+                    {project.subtitle}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center justify-between gap-4 p-5 sm:p-6">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-mint">
+                    {project.category}
+                  </span>
+                  <h3 className="mt-1 font-display text-xl font-semibold text-studio-text group-hover:text-mint transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-studio-muted line-clamp-2">
+                    {project.description}
+                  </p>
+                </div>
+
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-studio-line text-mint transition-all group-hover:border-mint group-hover:bg-mint group-hover:text-obsidian">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </ScrollReveal>
+
+        <ScrollReveal variant="fade-up" className="mt-10 text-center">
           <Link
             href="/work"
-            className="inline-flex w-fit min-h-[44px] items-center border-b border-charcoal pb-1 text-sm font-medium text-charcoal hover:border-crimson hover:text-crimson transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl border border-studio-line bg-surface px-6 py-3 text-sm font-medium text-studio-text transition-colors hover:border-mint hover:text-mint"
           >
-            View all work ↗
+            <span>Explore all {projects.length} projects</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </div>
-
-        <div className="grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-16">
-          {featuredProjects.map((project, idx) => {
-            const layout =
-              EDITORIAL_SPANS[idx] || {
-                span: idx % 2 === 0 ? "lg:col-span-6" : "lg:col-span-6 lg:mt-10",
-                isWide: false,
-              };
-
-            return (
-              <ProjectPosterCard
-                key={project.id}
-                project={project}
-                priority={idx < 2}
-                isWide={layout.isWide}
-                className={layout.span}
-              />
-            );
-          })}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

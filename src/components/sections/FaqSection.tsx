@@ -1,73 +1,67 @@
 "use client";
 
 import React, { useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { faqItems } from "@/config/faq";
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section
-      id="faq"
-      className="bg-cream text-charcoal border-b border-charcoal/20"
-    >
-      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="font-display text-[clamp(2.25rem,6vw,5.25rem)] leading-[0.9] tracking-[-0.02em] uppercase text-charcoal">
-              FREQUENTLY ASKED{" "}
-              <span className="text-crimson block">QUESTIONS</span>
-            </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-charcoal/75">
-              Straightforward answers about our services, process, and support.
-            </p>
-          </div>
+    <section className="relative z-10 border-b border-studio-line/70 py-20 sm:py-28">
+      <div className="mx-auto max-w-[1000px] px-4 sm:px-8 lg:px-12">
+        <ScrollReveal variant="fade-up" className="text-center mb-12 space-y-3">
+          <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-mint">
+            <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_10px_#98f99f]" />
+            FAQ
+          </p>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text">
+            Common <span className="text-mint">questions.</span>
+          </h2>
+        </ScrollReveal>
 
-          <div className="lg:col-span-8 border-t border-charcoal">
-            {faqItems.map((item, idx) => {
-              const isOpen = openIndex === idx;
-              return (
-                <div key={item.number} className="border-b border-charcoal/25">
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-answer-${idx}`}
-                    className="flex w-full min-h-[56px] items-center justify-between gap-4 py-4 sm:py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+        <ScrollReveal
+          variant="fade-up"
+          staggerSelector=".faq-row"
+          className="divide-y divide-studio-line border-y border-studio-line"
+        >
+          {faqItems.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div key={item.question} className="faq-row">
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                >
+                  <span
+                    className={`text-base sm:text-lg font-medium transition-colors ${
+                      isOpen ? "text-mint" : "text-studio-text"
+                    }`}
                   >
-                    <span className="font-sans text-base sm:text-xl font-medium text-charcoal">
-                      {item.question}
-                    </span>
-                    <span
-                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center border transition-colors ${
-                        isOpen
-                          ? "border-crimson bg-crimson text-cream"
-                          : "border-charcoal/30 text-charcoal"
-                      }`}
-                      aria-hidden="true"
-                    >
-                      {isOpen ? (
-                        <Minus className="h-4 w-4" />
-                      ) : (
-                        <Plus className="h-4 w-4" />
-                      )}
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div
-                      id={`faq-answer-${idx}`}
-                      className="pb-5 pr-8 text-[15px] sm:text-base leading-relaxed text-charcoal/80"
-                    >
-                      {item.answer}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
+                    {item.question}
+                  </span>
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-transform duration-300 ${
+                      isOpen
+                        ? "rotate-45 border-mint text-mint"
+                        : "border-studio-line text-studio-muted"
+                    }`}
+                  >
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </button>
+                {isOpen && (
+                  <p className="pb-5 text-sm sm:text-base text-studio-muted leading-relaxed max-w-3xl">
+                    {item.answer}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </ScrollReveal>
       </div>
     </section>
   );

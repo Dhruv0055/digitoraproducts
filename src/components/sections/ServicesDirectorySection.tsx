@@ -2,130 +2,114 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Minus, Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { serviceCategories } from "@/config/services";
 
 export function ServicesDirectorySection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggleIndex = (idx: number) => {
-    setOpenIndex((prev) => (prev === idx ? null : idx));
-  };
+  const [openSlug, setOpenSlug] = useState<string | null>(
+    serviceCategories[0]?.slug ?? null
+  );
 
   return (
-    <section id="services" className="bg-cream text-charcoal border-b border-charcoal/20">
-      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end mb-10 sm:mb-12">
+    <section
+      id="services"
+      className="relative z-10 border-b border-studio-line/70 bg-obsidian/70 py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+        <ScrollReveal
+          variant="fade-up"
+          className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between mb-12"
+        >
           <div>
-            <h2 className="font-display text-[clamp(2.25rem,7vw,6.75rem)] leading-[0.9] tracking-[-0.02em] uppercase text-charcoal">
-              OUR <span className="text-crimson">SERVICES</span>
-            </h2>
-            <p className="mt-3 max-w-xl text-[15px] sm:text-base text-charcoal/80">
-              Practical design, web development, and automation services built
-              around real business requirements.
+            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-mint mb-3">
+              <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_10px_#98f99f]" />
+              Our services
             </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text">
+              What we <span className="text-mint">build.</span>
+            </h2>
           </div>
+          <p className="max-w-sm text-sm sm:text-base text-studio-muted">
+            Choose a service to see what&apos;s included and discuss your
+            project.
+          </p>
+        </ScrollReveal>
 
-          <Link
-            href="/services"
-            className="inline-flex w-fit min-h-[44px] items-center gap-1.5 border-b border-charcoal pb-1 text-sm font-medium text-charcoal hover:border-crimson hover:text-crimson transition-colors"
-          >
-            <span>View all services</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="border-t border-charcoal">
-          {serviceCategories.map((service, idx) => {
-            const isOpen = openIndex === idx;
+        <ScrollReveal
+          variant="fade-up"
+          staggerSelector=".svc-card"
+          className="grid grid-cols-1 gap-x-10 md:grid-cols-2"
+        >
+          {serviceCategories.map((service) => {
+            const isOpen = openSlug === service.slug;
 
             return (
               <div
                 key={service.slug}
-                className={`border-b border-charcoal transition-colors duration-200 ${
-                  isOpen
-                    ? "bg-crimson text-cream"
-                    : "bg-cream text-charcoal hover:bg-offwhite"
-                }`}
+                className="svc-card border-t border-studio-line"
               >
                 <button
                   type="button"
-                  onClick={() => toggleIndex(idx)}
+                  onClick={() => setOpenSlug(isOpen ? null : service.slug)}
                   aria-expanded={isOpen}
-                  aria-controls={`service-panel-${service.slug}`}
-                  className="flex w-full min-h-[60px] items-center justify-between gap-4 py-4 sm:py-6 px-3 sm:px-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+                  className="flex w-full items-start justify-between gap-4 py-5 text-left group"
                 >
-                  <h3 className="font-display text-2xl sm:text-4xl lg:text-5xl uppercase tracking-[-0.01em] leading-none">
-                    {service.title}
-                  </h3>
+                  <div>
+                    <h3
+                      className={`font-display text-xl sm:text-2xl font-semibold tracking-tight transition-colors ${
+                        isOpen
+                          ? "text-mint"
+                          : "text-studio-text group-hover:text-mint"
+                      }`}
+                    >
+                      {service.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-studio-muted leading-relaxed">
+                      {service.shortDescription}
+                    </p>
+                  </div>
 
                   <span
-                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center border transition-colors ${
+                    className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                       isOpen
-                        ? "border-cream text-cream"
-                        : "border-charcoal/40 text-charcoal"
+                        ? "rotate-45 border-mint bg-mint/15 text-mint"
+                        : "border-studio-line text-mint"
                     }`}
-                    aria-hidden="true"
                   >
-                    {isOpen ? (
-                      <Minus className="h-4 w-4" />
-                    ) : (
-                      <Plus className="h-4 w-4" />
-                    )}
+                    <Plus className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div
-                    id={`service-panel-${service.slug}`}
-                    className="grid grid-cols-1 gap-6 border-t border-dashed border-cream/35 px-3 pb-7 pt-5 sm:px-6 lg:grid-cols-12"
-                  >
-                    <div className="lg:col-span-7 space-y-5">
-                      <p className="text-[15px] sm:text-lg leading-relaxed text-cream/95">
-                        {service.shortDescription}
-                      </p>
-                      <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                        <Link
-                          href={`/services/${service.slug}`}
-                          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-cream bg-cream px-5 py-2.5 text-sm font-medium text-crimson transition-colors hover:bg-burgundy hover:text-cream hover:border-burgundy"
-                        >
-                          <span>View Details</span>
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                        <Link
-                          href={`/contact?service=${encodeURIComponent(service.title)}`}
-                          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-cream/70 px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-cream hover:text-crimson"
-                        >
-                          <span>Inquire Now</span>
-                        </Link>
-                      </div>
-                    </div>
-
-                    <div className="lg:col-span-5 border-t border-dashed border-cream/30 pt-4 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                      <p className="font-mono text-xs uppercase tracking-[0.12em] text-cream/80 mb-3">
-                        Key Deliverables
-                      </p>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
-                        {service.subServices.slice(0, 4).map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 text-sm text-cream/95"
-                          >
-                            <span
-                              className="mt-2 h-1.5 w-1.5 shrink-0 bg-cream"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                  <div className="pb-6 space-y-3">
+                    <p className="font-mono text-xs text-mint-soft/85">
+                      {service.subServices.slice(0, 3).join(" · ")}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-5 pt-1 text-sm">
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="inline-flex items-center gap-1 text-mint hover:underline underline-offset-4"
+                      >
+                        <span>Service details</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                      <Link
+                        href={`/contact?service=${encodeURIComponent(
+                          service.title
+                        )}`}
+                        className="inline-flex items-center gap-1 text-studio-text hover:text-mint hover:underline underline-offset-4"
+                      >
+                        <span>Discuss this service</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
                     </div>
                   </div>
                 )}
               </div>
             );
           })}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

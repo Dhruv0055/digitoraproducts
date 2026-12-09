@@ -1,6 +1,10 @@
+"use client";
+
 import React from "react";
-import { siteConfig } from "@/config/site";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { InquiryForm } from "@/components/forms/InquiryForm";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
 interface ContactSectionProps {
   defaultServices?: string[];
@@ -10,66 +14,37 @@ export function ContactSection({ defaultServices = [] }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="relative bg-crimson text-cream border-b border-charcoal/20"
+      className="relative z-10 py-20 sm:py-28 bg-gradient-to-b from-transparent to-[#0b0e0d]"
     >
-      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-        <div className="border-b border-cream/30 pb-8 mb-10 sm:mb-12">
-          <h2 className="font-display text-[clamp(2.5rem,8vw,7.5rem)] leading-[0.88] tracking-[-0.02em] uppercase text-cream">
-            HAVE A PROJECT <span className="text-burgundy block">IN MIND?</span>
-          </h2>
-          <p className="mt-4 max-w-xl text-[15px] sm:text-lg text-cream/90">
-            Tell us what you need. We&apos;d love to discuss your project.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4 space-y-4">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-cream/80">
-              Direct Contact
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+          <ScrollReveal variant="fade-right" className="lg:col-span-5 space-y-5">
+            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-mint">
+              <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_10px_#98f99f]" />
+              Start a Project
             </p>
-
-            <div className="space-y-1 text-[15px]">
-              <a
-                href={siteConfig.emailHref}
-                className="flex min-h-[44px] items-center justify-between border-b border-cream/30 py-2.5 text-cream hover:text-burgundy transition-colors"
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text leading-[1.05]">
+              Ready to automate &amp;{" "}
+              <span className="text-mint">launch faster?</span>
+            </h2>
+            <p className="text-base text-studio-muted leading-relaxed">
+              Tell us about your website, custom software, or n8n automation
+              goals. We&apos;ll respond with a clear scope and timeline.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/review"
+                className="inline-flex items-center gap-2 text-sm font-medium text-mint hover:underline underline-offset-4"
               >
-                <span>{siteConfig.email}</span>
-                <span>↗</span>
-              </a>
-
-              <a
-                href={siteConfig.phoneHref}
-                className="flex min-h-[44px] items-center justify-between border-b border-cream/30 py-2.5 text-cream hover:text-burgundy transition-colors"
-              >
-                <span>{siteConfig.phone}</span>
-                <span>↗</span>
-              </a>
-
-              <a
-                href={siteConfig.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[44px] items-center justify-between border-b border-cream/30 py-2.5 text-cream hover:text-burgundy transition-colors"
-              >
-                <span>WhatsApp</span>
-                <span>↗</span>
-              </a>
-
-              <a
-                href={siteConfig.social.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[44px] items-center justify-between border-b border-cream/30 py-2.5 text-cream hover:text-burgundy transition-colors"
-              >
-                <span>Instagram: {siteConfig.social.instagramHandle}</span>
-                <span>↗</span>
-              </a>
+                <span>Or request a free website review</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="lg:col-span-8">
+          <ScrollReveal variant="fade-left" delay={0.1} className="lg:col-span-7">
             <InquiryForm defaultServices={defaultServices} />
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

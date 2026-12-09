@@ -24,8 +24,10 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
     { label: "Our Work", href: "/work" },
+    { label: "n8n Nodes", href: "/n8n-nodes" },
+    { label: "Walkthrough", href: "/walkthrough" },
+    { label: "Free Review", href: "/review" },
     { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
   ],
   technologies: [
     { name: "React", category: "Frontend" },

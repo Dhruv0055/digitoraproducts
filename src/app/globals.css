@@ -1,23 +1,36 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-crimson: #C8102E;
-  --color-cream: #F6EBDD;
-  --color-burgundy: #5A0A14;
-  --color-rose: #DD737D;
-  --color-charcoal: #211B19;
-  --color-offwhite: #FFFBF5;
+  --color-obsidian: #101213;
+  --color-mast: #0b100e;
+  --color-surface: #151819;
+  --color-surface-elevated: #1c221f;
+  --color-mint: #98f99f;
+  --color-mint-bright: #a2f9b0;
+  --color-mint-soft: #d6f1d8;
+  --color-studio-text: #eef3e9;
+  --color-studio-muted: #a8b3ac;
+  --color-studio-line: #303734;
 
-  --font-display: var(--font-anton), Impact, sans-serif;
-  --font-sans: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  /* Compatibility tokens mapped to dark studio palette */
+  --color-crimson: #98f99f;
+  --color-cream: #101213;
+  --color-burgundy: #0b100e;
+  --color-rose: #a2f9b0;
+  --color-charcoal: #eef3e9;
+  --color-offwhite: #ffffff;
+
+  --font-display: var(--font-syne), var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F6EBDD;
-    color: #211B19;
+    background-color: #101213;
+    color: #eef3e9;
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -35,8 +48,8 @@
   }
 
   body {
-    background-color: #F6EBDD;
-    color: #211B19;
+    background-color: #101213;
+    color: #eef3e9;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -44,39 +57,23 @@
   }
 
   ::selection {
-    background-color: #C8102E;
-    color: #FFFBF5;
+    background-color: #98f99f;
+    color: #101213;
   }
 }
 
-/* Brutalist / Swiss grid & halftone textures */
-.swiss-grid-bg {
+/* Studio dot-grid & n8n canvas grid */
+.n8n-canvas-grid {
+  background-color: #0d1011;
+  background-image: radial-gradient(rgba(152, 249, 159, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.studio-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(33, 27, 25, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(33, 27, 25, 0.07) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.crimson-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(246, 235, 221, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(246, 235, 221, 0.09) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.halftone-crimson {
-  background-image: radial-gradient(rgba(200, 16, 46, 0.22) 1.25px, transparent 1.25px);
-  background-size: 10px 10px;
-}
-
-.text-stroke-crimson {
-  -webkit-text-stroke: 1.5px #C8102E;
-  color: transparent;
-}
-
-.text-stroke-cream {
-  -webkit-text-stroke: 1.5px #F6EBDD;
-  color: transparent;
+    linear-gradient(to right, rgba(152, 249, 159, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(152, 249, 159, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 /* Marquee strip animation */
@@ -92,12 +89,55 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: digitora-marquee 28s linear infinite;
+  animation: digitora-marquee 30s linear infinite;
+}
+
+/* Floating hero tokens */
+@keyframes studio-drift {
+  0% {
+    transform: translateY(0px) rotate(var(--r, 0deg));
+  }
+  100% {
+    transform: translateY(-12px) rotate(calc(var(--r, 0deg) + 5deg));
+  }
+}
+
+.animate-drift {
+  animation: studio-drift 8s ease-in-out infinite alternate;
+}
+
+/* n8n wire packet dash animation */
+@keyframes n8n-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.animate-n8n-wire {
+  stroke-dasharray: 8 8;
+  animation: n8n-dash 1.2s linear infinite;
+}
+
+/* Signal equalizer bars */
+@keyframes studio-signal {
+  0% {
+    transform: scaleY(0.3);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.signal-bar {
+  animation: studio-signal 1.8s ease-in-out infinite alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
+  .animate-marquee,
+  .animate-drift,
+  .animate-n8n-wire,
+  .signal-bar {
+    animation: none !important;
   }
 }
 
@@ -110,10 +150,10 @@
   content: "";
   position: absolute;
   left: 0;
-  bottom: -3px;
+  bottom: -4px;
   width: 100%;
   height: 1.5px;
-  background-color: #C8102E;
+  background-color: #98f99f;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);

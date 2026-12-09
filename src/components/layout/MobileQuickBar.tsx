@@ -48,24 +48,24 @@ export function MobileQuickBar() {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-cream/25 bg-burgundy/95 backdrop-blur-sm pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-studio-line bg-obsidian/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
       role="region"
       aria-label="Quick contact actions"
     >
-      <div className="grid grid-cols-2 divide-x divide-cream/25">
+      <div className="grid grid-cols-2 divide-x divide-studio-line">
         <a
           href={siteConfig.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[48px] items-center justify-center gap-2 px-3 py-3 text-sm font-medium text-cream hover:bg-crimson transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+          className="flex min-h-[48px] items-center justify-center gap-2 px-3 py-3 text-sm font-medium text-studio-text hover:text-mint transition-colors"
         >
-          <MessageSquare className="h-4 w-4" aria-hidden="true" />
+          <MessageSquare className="h-4 w-4 text-mint" aria-hidden="true" />
           <span>WhatsApp</span>
         </a>
 
         <Link
           href="/contact"
-          className="flex min-h-[48px] items-center justify-center bg-crimson px-3 py-3 text-sm font-medium text-cream hover:bg-burgundy transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+          className="flex min-h-[48px] items-center justify-center bg-mint px-3 py-3 text-sm font-semibold text-obsidian hover:bg-mint-bright transition-colors"
         >
           Start a Project
         </Link>
