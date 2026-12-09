@@ -20,9 +20,9 @@
   --color-charcoal: #eef3e9;
   --color-offwhite: #ffffff;
 
-  --font-display: var(--font-syne), var(--font-jakarta), system-ui, sans-serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-silkscreen), var(--font-space-mono), monospace;
+  --font-sans: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -163,4 +163,236 @@
 .nav-link-underline[data-active="true"]::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* ==========================================================================
+   Scoped Uiverse.io Components (Adapted to DIGITORA Dark Studio Palette)
+   ========================================================================== */
+
+/* From Uiverse.io by arshshaikh06 - https://uiverse.io/arshshaikh06/hard-cobra-69 */
+.digitora-cobra-card {
+  height: 220px;
+  width: 100%;
+  border-radius: 1em;
+  overflow: hidden;
+  border: 1px solid #303734;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-sans);
+  background: #151819;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.digitora-cobra-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(152, 249, 159, 0.45);
+}
+
+.digitora-cobra-palette {
+  display: flex;
+  height: 82%;
+  width: 100%;
+}
+
+.digitora-cobra-strip {
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  text-align: center;
+  color: #eef3e9;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: flex 0.16s linear, background-color 0.2s ease;
+  overflow: hidden;
+  cursor: default;
+}
+
+.digitora-cobra-strip span {
+  opacity: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  transition: opacity 0.14s linear;
+  word-break: break-word;
+}
+
+.digitora-cobra-strip:nth-child(1) {
+  background: #0e1412;
+}
+
+.digitora-cobra-strip:nth-child(2) {
+  background: #14221c;
+}
+
+.digitora-cobra-strip:nth-child(3) {
+  background: #1c3528;
+}
+
+.digitora-cobra-strip:nth-child(4) {
+  background: #274f38;
+}
+
+.digitora-cobra-strip:nth-child(5) {
+  background: #98f99f;
+  color: #101213;
+}
+
+.digitora-cobra-strip:hover {
+  flex: 2.6;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 7px 29px 0px;
+}
+
+.digitora-cobra-strip:hover span {
+  opacity: 1;
+}
+
+.digitora-cobra-stats {
+  height: 18%;
+  width: 100%;
+  background: #151819;
+  border-top: 1px solid #303734;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25em;
+  box-sizing: border-box;
+  color: #eef3e9;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.digitora-cobra-stats svg {
+  fill: #98f99f;
+  transform: scale(1.1);
+  flex-shrink: 0;
+}
+
+/* From Uiverse.io by D3OXY - https://uiverse.io/D3OXY/short-panther-37 */
+.digitora-panther-form {
+  --panther-bg: #151819;
+  --panther-input-focus: #98f99f;
+  --panther-font: #eef3e9;
+  --panther-font-sub: #a8b3ac;
+  --panther-surface: #101213;
+  --panther-border: #98f99f;
+  padding: 26px;
+  background: var(--panther-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 18px;
+  border-radius: 6px;
+  border: 2px solid var(--panther-border);
+  box-shadow: 5px 5px var(--panther-border);
+}
+
+.digitora-panther-title {
+  font-family: var(--font-display);
+  color: var(--panther-font);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.digitora-panther-title > span {
+  font-family: var(--font-mono);
+  color: var(--panther-font-sub);
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.digitora-panther-separator {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.digitora-panther-separator > div {
+  flex: 1;
+  height: 2px;
+  border-radius: 5px;
+  background-color: #303734;
+}
+
+.digitora-panther-separator > span {
+  color: var(--panther-font-sub);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.digitora-panther-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 5px;
+  border: 2px solid var(--panther-border);
+  background-color: var(--panther-surface);
+  box-shadow: 4px 4px var(--panther-border);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--panther-font);
+  cursor: pointer;
+  transition: all 250ms;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.digitora-panther-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background-color: #98f99f;
+  z-index: -1;
+  transition: all 250ms;
+}
+
+.digitora-panther-btn:hover,
+.digitora-panther-btn[aria-pressed="true"] {
+  color: #101213;
+}
+
+.digitora-panther-btn:hover::before,
+.digitora-panther-btn[aria-pressed="true"]::before {
+  width: 100%;
+}
+
+.digitora-panther-input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 5px;
+  border: 2px solid #303734;
+  background-color: var(--panther-surface);
+  box-shadow: 4px 4px #303734;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--panther-font);
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.digitora-panther-input:focus {
+  border-color: var(--panther-input-focus);
+  box-shadow: 4px 4px var(--panther-input-focus);
 }

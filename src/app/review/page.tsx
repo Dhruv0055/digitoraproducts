@@ -38,8 +38,7 @@ export default function ReviewPage() {
         <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <ScrollReveal variant="fade-right" className="lg:col-span-6 space-y-5">
-              <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-mint">
-                <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_10px_#98f99f]" />
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint">
                 Free Website Review
               </p>
               <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.04]">

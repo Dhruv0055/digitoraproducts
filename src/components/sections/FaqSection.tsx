@@ -12,8 +12,7 @@ export function FaqSection() {
     <section className="relative z-10 border-b border-studio-line/70 py-20 sm:py-28">
       <div className="mx-auto max-w-[1000px] px-4 sm:px-8 lg:px-12">
         <ScrollReveal variant="fade-up" className="text-center mb-12 space-y-3">
-          <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-mint">
-            <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_10px_#98f99f]" />
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint">
             FAQ
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text">

@@ -20,8 +20,7 @@ export function SelectedWorkSection() {
           variant="fade-up"
           className="text-center max-w-2xl mx-auto mb-14 space-y-3"
         >
-          <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-mint">
-            <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_10px_#98f99f]" />
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint">
             Selected Work
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text">

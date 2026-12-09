@@ -19,8 +19,7 @@ export function ContactSection({ defaultServices = [] }: ContactSectionProps) {
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           <ScrollReveal variant="fade-right" className="lg:col-span-5 space-y-5">
-            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-mint">
-              <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_10px_#98f99f]" />
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint">
               Start a Project
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text leading-[1.05]">

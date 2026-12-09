@@ -38,8 +38,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               className="lg:col-span-5 space-y-8"
             >
               <div className="space-y-4">
-                <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-mint">
-                  <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_10px_#98f99f]" />
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint">
                   Start a Project
                 </p>
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.04]">

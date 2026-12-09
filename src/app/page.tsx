@@ -13,9 +13,9 @@ export default function HomePage() {
     <div className="relative bg-obsidian text-studio-text overflow-hidden">
       <ScrollAmbientLight />
       <HeroSection />
-      <N8nShowcaseSection />
       <ServicesDirectorySection />
       <SelectedWorkSection />
+      <N8nShowcaseSection />
       <AboutStudioSection />
       <FaqSection />
       <ContactSection />

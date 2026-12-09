@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Workflow } from "lucide-react";
+import { ArrowRight, Workflow } from "lucide-react";
 import { ScrollAmbientLight } from "@/components/motion/ScrollAmbientLight";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { N8nWorkflowCanvas } from "@/components/n8n/N8nWorkflowCanvas";
@@ -22,10 +22,9 @@ export default function N8nNodesPage() {
       <section className="relative z-10 border-b border-studio-line/70 pt-14 pb-16 sm:pt-20 sm:pb-24">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
           <ScrollReveal variant="blur-in" className="max-w-3xl space-y-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-mint/30 bg-mint/10 px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-mint">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-mint">
               DIGITORA Automation Architecture
-            </span>
+            </p>
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-studio-text leading-[1.03]">
               Production <span className="text-mint">n8n workflows</span> &amp;
               custom nodes.
