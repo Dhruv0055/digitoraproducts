@@ -150,7 +150,7 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
       </div>
 
       {/* Service Selection Buttons (Short Panther Style) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full">
         {INQUIRY_SERVICE_OPTIONS.slice(0, 4).map((service) => {
           const isSelected = selectedServices.includes(service);
           return (

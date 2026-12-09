@@ -40,12 +40,12 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative z-10 flex min-h-[calc(100svh-5rem)] flex-col justify-between overflow-hidden bg-mast/75 border-b border-studio-line/70 px-4 pt-12 pb-8 sm:px-8 lg:px-12"
+      className="relative z-10 flex min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex-col justify-center sm:justify-between overflow-hidden bg-mast/75 border-b border-studio-line/70 px-4 pt-6 pb-8 sm:px-8 sm:pt-12 lg:px-12"
     >
-      <div />
+      <div className="hidden sm:block" />
 
       {/* Center Hero Typography */}
-      <div className="relative z-10 mx-auto max-w-5xl text-center py-10">
+      <div className="relative z-10 mx-auto max-w-5xl text-center py-4 sm:py-10">
         <p className="hero-stagger inline-flex items-center gap-2 text-xs sm:text-sm font-medium tracking-tight text-studio-muted mb-5">
           <span>Your business</span>
           <span className="text-mint">/</span>

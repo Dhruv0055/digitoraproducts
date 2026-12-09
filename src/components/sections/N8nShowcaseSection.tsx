@@ -11,12 +11,12 @@ export function N8nShowcaseSection() {
   return (
     <section
       id="n8n-workflows"
-      className="relative z-10 border-y border-studio-line/70 bg-[#0d1110]/85 py-20 sm:py-28"
+      className="relative z-10 border-y border-studio-line/70 bg-[#0d1110]/85 py-12 sm:py-28"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
         <ScrollReveal
           variant="fade-up"
-          className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12"
+          className="flex flex-col gap-4 sm:gap-6 md:flex-row md:items-end md:justify-between mb-8 sm:mb-12"
         >
           <div className="max-w-2xl space-y-3">
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text leading-[1.06]">
@@ -44,7 +44,7 @@ export function N8nShowcaseSection() {
           <N8nWorkflowCanvas />
         </ScrollReveal>
 
-        <div className="mt-16">
+        <div className="mt-10 sm:mt-16">
           <ScrollReveal
             variant="fade-up"
             className="flex items-center justify-between gap-4 mb-6"

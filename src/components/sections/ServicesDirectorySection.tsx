@@ -26,7 +26,7 @@ export function ServicesDirectorySection() {
               type="button"
               onClick={() => setOpenSlug(isOpen ? null : service.slug)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 py-5 text-left group"
+              className="flex w-full items-center justify-between gap-4 py-3.5 sm:py-5 text-left group"
             >
               <h3
                 className={`font-display text-xl sm:text-2xl font-semibold tracking-tight transition-colors ${
@@ -83,12 +83,12 @@ export function ServicesDirectorySection() {
   return (
     <section
       id="services"
-      className="relative z-10 border-b border-studio-line/70 bg-obsidian/70 py-20 sm:py-28"
+      className="relative z-10 border-b border-studio-line/70 bg-obsidian/70 py-12 sm:py-28"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
         <ScrollReveal
           variant="fade-up"
-          className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between mb-12"
+          className="flex flex-col gap-3 sm:gap-5 md:flex-row md:items-end md:justify-between mb-8 sm:mb-12"
         >
           <div>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text">

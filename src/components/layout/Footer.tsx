@@ -9,7 +9,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 bg-obsidian text-studio-text pt-10 pb-8 px-4 sm:px-8 lg:px-12 border-t border-studio-line/70">
+    <footer className="relative z-10 bg-obsidian text-studio-text pt-8 pb-20 sm:pb-8 px-4 sm:px-8 lg:px-12 border-t border-studio-line/70">
       <div className="mx-auto max-w-[1320px]">
         {/* Top Zone: Wavy-Edged Grid Banner (Bitesized Footer Architecture) */}
         <div className="relative overflow-hidden">
@@ -28,14 +28,14 @@ export function Footer() {
 
           {/* Orthogonal Tile Grid Body */}
           <div
-            className="relative bg-[#1c3528] px-4 py-12 sm:px-10 sm:py-16 lg:py-20"
+            className="relative bg-[#1c3528] px-4 py-8 sm:px-10 sm:py-16 lg:py-20"
             style={{
               backgroundImage:
                 "linear-gradient(to right, rgba(152, 249, 159, 0.22) 1.5px, transparent 1.5px), linear-gradient(to bottom, rgba(152, 249, 159, 0.22) 1.5px, transparent 1.5px)",
               backgroundSize: "96px 96px",
             }}
           >
-            <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center justify-between gap-8 md:flex-row">
+            <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center justify-between gap-5 sm:gap-8 md:flex-row">
               {/* Left Ticket Badge */}
               <Link
                 href="/contact"
@@ -157,7 +157,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar: Oversized Brand Wordmark (Left) + Social Icons & Copyright (Right) */}
-        <div className="mt-12 sm:mt-16 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mt-8 sm:mt-16 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <Link
             href="/"
             className="inline-flex items-center gap-3 group"
@@ -168,45 +168,47 @@ export function Footer() {
             </span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-4">
             <span className="font-mono text-xs text-studio-muted">
               &copy; {currentYear} DIGITORA
             </span>
 
-            <a
-              href={siteConfig.emailHref}
-              aria-label="Email DIGITORA"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-            </a>
-
-            <a
-              href={siteConfig.phoneHref}
-              aria-label="Call DIGITORA"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
-            >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-            </a>
-
-            <a
-              href={siteConfig.social.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="DIGITORA on Instagram"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4 fill-none stroke-current"
-                strokeWidth="1.8"
-                aria-hidden="true"
+            <div className="flex items-center gap-3">
+              <a
+                href={siteConfig.emailHref}
+                aria-label="Email DIGITORA"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
               >
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
-              </svg>
-            </a>
+                <Mail className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <a
+                href={siteConfig.phoneHref}
+                aria-label="Call DIGITORA"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <a
+                href={siteConfig.social.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="DIGITORA on Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 fill-none stroke-current"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>

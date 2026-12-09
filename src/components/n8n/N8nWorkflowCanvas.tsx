@@ -291,7 +291,7 @@ export function N8nWorkflowCanvas({
         </div>
 
         {/* Mobile Vertical Node Flow */}
-        <div className="md:hidden space-y-3">
+        <div className="md:hidden space-y-2">
           {preset.nodes.map((node, index) => {
             const Icon = getNodeIcon(node.type);
             const isActive = activeStep === index;
@@ -300,34 +300,34 @@ export function N8nWorkflowCanvas({
             return (
               <div key={node.id} className="relative">
                 <div
-                  className={`w-full rounded-xl border bg-[#151a18] p-3.5 text-left transition-all ${
+                  className={`w-full rounded-xl border bg-[#151a18] p-2.5 text-left transition-all ${
                     isActive ? "border-mint" : "border-studio-line"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-studio-line bg-obsidian text-mint">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-studio-line bg-obsidian text-mint">
+                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-sm font-semibold text-studio-text">
+                        <p className="text-xs font-semibold text-studio-text">
                           {node.name}
                         </p>
-                        <p className="font-mono text-[11px] text-studio-muted">
+                        <p className="font-mono text-[10px] text-studio-muted">
                           {node.subLabel}
                         </p>
                       </div>
                     </div>
 
                     {isActive ? (
-                      <Loader2 className="h-4 w-4 text-mint animate-spin" />
+                      <Loader2 className="h-3.5 w-3.5 text-mint animate-spin" />
                     ) : isDone ? (
-                      <CheckCircle2 className="h-4 w-4 text-mint" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-mint" />
                     ) : null}
                   </div>
                 </div>
                 {index < preset.nodes.length - 1 && (
-                  <div className="mx-auto h-4 w-[2px] bg-mint/40" />
+                  <div className="mx-auto h-2.5 w-[2px] bg-mint/40" />
                 )}
               </div>
             );

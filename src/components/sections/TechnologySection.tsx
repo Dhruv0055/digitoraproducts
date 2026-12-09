@@ -147,13 +147,13 @@ export function TechnologySection() {
       id="technologies"
       className="relative z-10 bg-obsidian text-studio-text border-b border-studio-line/70"
     >
-      <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 sm:py-24 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-24 lg:px-12">
         <ScrollReveal
           variant="fade-up"
-          className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end mb-12"
+          className="grid grid-cols-1 gap-4 sm:gap-8 lg:grid-cols-12 lg:items-end mb-8 sm:mb-12"
         >
           <div className="lg:col-span-8">
-            <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-bold leading-[0.95] tracking-[-0.02em] uppercase text-studio-text">
+            <h2 className="font-display text-[1.75rem] sm:text-[clamp(2.5rem,5.5vw,4.75rem)] font-bold leading-[0.98] tracking-[-0.02em] uppercase text-studio-text">
               TECHNOLOGIES WE <span className="text-mint">USE</span>
             </h2>
           </div>
@@ -174,15 +174,15 @@ export function TechnologySection() {
           {siteConfig.technologies.map((tech) => (
             <div
               key={tech.name}
-              className="tech-cell border-r border-b border-studio-line bg-obsidian p-5"
+              className="tech-cell border-r border-b border-studio-line bg-obsidian p-3.5 sm:p-5"
             >
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-studio-muted">
+              <div className="flex items-center justify-between gap-1.5 mb-2 sm:mb-3">
+                <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.12em] text-studio-muted truncate">
                   {tech.category}
                 </p>
                 <TechLogo name={tech.name} />
               </div>
-              <p className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-studio-text">
+              <p className="font-display text-base sm:text-2xl font-bold uppercase tracking-tight text-studio-text">
                 {tech.name}
               </p>
             </div>

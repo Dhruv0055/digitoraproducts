@@ -6,12 +6,12 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { faqItems } from "@/config/faq";
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="relative z-10 border-b border-studio-line/70 py-20 sm:py-28">
+    <section className="relative z-10 border-b border-studio-line/70 py-12 sm:py-28">
       <div className="mx-auto max-w-[1000px] px-4 sm:px-8 lg:px-12">
-        <ScrollReveal variant="fade-up" className="text-center mb-12 space-y-3">
+        <ScrollReveal variant="fade-up" className="text-left sm:text-center mb-8 sm:mb-12 space-y-3">
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text">
             Common <span className="text-mint">questions.</span>
           </h2>
@@ -30,7 +30,7 @@ export function FaqSection() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                  className="flex w-full items-center justify-between gap-4 py-3.5 sm:py-5 text-left"
                 >
                   <span
                     className={`text-base sm:text-lg font-medium transition-colors ${

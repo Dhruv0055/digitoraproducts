@@ -260,17 +260,21 @@
     height: auto;
   }
   .digitora-cobra-palette {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     height: auto;
   }
   .digitora-cobra-strip {
-    padding: 18px 14px;
+    padding: 16px 10px;
+  }
+  .digitora-cobra-strip strong {
+    font-size: 13px;
   }
   .digitora-cobra-strip span {
-    opacity: 0.85;
+    display: none;
   }
   .digitora-cobra-stats {
-    padding: 12px 18px;
+    padding: 12px 14px;
   }
 }
 
@@ -420,4 +424,26 @@
 .digitora-panther-input:focus {
   border-color: var(--panther-input-focus);
   box-shadow: 4px 4px var(--panther-input-focus);
+}
+
+@media (max-width: 640px) {
+  .digitora-panther-form {
+    padding: 18px;
+    gap: 12px;
+  }
+  .digitora-panther-title {
+    font-size: 19px;
+  }
+  .digitora-panther-title > span {
+    font-size: 13px;
+  }
+  .digitora-panther-btn {
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .digitora-panther-input {
+    min-height: 40px;
+    font-size: 13px;
+  }
 }

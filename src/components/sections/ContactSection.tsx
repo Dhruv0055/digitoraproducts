@@ -14,10 +14,10 @@ export function ContactSection({ defaultServices = [] }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="relative z-10 py-20 sm:py-28 bg-gradient-to-b from-transparent to-[#0b0e0d]"
+      className="relative z-10 py-12 sm:py-28 bg-gradient-to-b from-transparent to-[#0b0e0d]"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12 lg:items-start">
           <ScrollReveal variant="fade-right" className="lg:col-span-5 space-y-5">
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text leading-[1.05]">
               Ready to automate &amp;{" "}

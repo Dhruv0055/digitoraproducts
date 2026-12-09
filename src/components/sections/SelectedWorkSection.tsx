@@ -13,12 +13,12 @@ export function SelectedWorkSection() {
   return (
     <section
       id="work"
-      className="relative z-10 border-b border-studio-line/70 py-20 sm:py-28"
+      className="relative z-10 border-b border-studio-line/70 py-12 sm:py-28"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
         <ScrollReveal
           variant="fade-up"
-          className="text-center max-w-2xl mx-auto mb-14 space-y-3"
+          className="text-left sm:text-center max-w-2xl sm:mx-auto mb-8 sm:mb-14 space-y-2 sm:space-y-3"
         >
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text">
             Digital systems shipped for{" "}
@@ -33,7 +33,7 @@ export function SelectedWorkSection() {
         <ScrollReveal
           variant="fade-up"
           staggerSelector=".work-card"
-          className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2"
+          className="grid grid-cols-1 gap-x-8 gap-y-8 sm:gap-y-12 md:grid-cols-2"
         >
           {featured.map((project) => (
             <Link
@@ -69,7 +69,7 @@ export function SelectedWorkSection() {
           ))}
         </ScrollReveal>
 
-        <ScrollReveal variant="fade-up" className="mt-12 text-center">
+        <ScrollReveal variant="fade-up" className="mt-8 sm:mt-12 text-left sm:text-center">
           <Link
             href="/work"
             className="inline-flex items-center gap-2 text-sm font-medium text-mint hover:underline underline-offset-4"
