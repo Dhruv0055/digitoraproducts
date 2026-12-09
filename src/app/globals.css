@@ -20,9 +20,9 @@
   --color-charcoal: #eef3e9;
   --color-offwhite: #ffffff;
 
-  --font-display: var(--font-silkscreen), var(--font-space-mono), monospace;
-  --font-sans: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-syne), var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -171,7 +171,7 @@
 
 /* From Uiverse.io by arshshaikh06 - https://uiverse.io/arshshaikh06/hard-cobra-69 */
 .digitora-cobra-card {
-  height: 220px;
+  height: 300px;
   width: 100%;
   border-radius: 1em;
   overflow: hidden;
@@ -183,13 +183,12 @@
 }
 
 .digitora-cobra-card:hover {
-  transform: translateY(-4px);
   border-color: rgba(152, 249, 159, 0.45);
 }
 
 .digitora-cobra-palette {
   display: flex;
-  height: 82%;
+  height: 84%;
   width: 100%;
 }
 
@@ -200,14 +199,20 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 8px;
+  gap: 8px;
+  padding: 0 12px;
   text-align: center;
   color: #eef3e9;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: flex 0.16s linear, background-color 0.2s ease;
+  letter-spacing: 0.3px;
+  transition: flex 0.18s linear, background-color 0.2s ease;
   overflow: hidden;
   cursor: default;
+}
+
+.digitora-cobra-strip strong {
+  font-size: 14px;
+  line-height: 1.25;
 }
 
 .digitora-cobra-strip span {
@@ -215,7 +220,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.35;
-  transition: opacity 0.14s linear;
+  transition: opacity 0.16s linear;
   word-break: break-word;
 }
 
@@ -224,40 +229,63 @@
 }
 
 .digitora-cobra-strip:nth-child(2) {
-  background: #14221c;
+  background: #13201a;
 }
 
 .digitora-cobra-strip:nth-child(3) {
-  background: #1c3528;
+  background: #192e24;
 }
 
 .digitora-cobra-strip:nth-child(4) {
-  background: #274f38;
+  background: #214031;
 }
 
 .digitora-cobra-strip:nth-child(5) {
+  background: #2b5941;
+}
+
+.digitora-cobra-strip:nth-child(6) {
   background: #98f99f;
   color: #101213;
 }
 
 .digitora-cobra-strip:hover {
-  flex: 2.6;
+  flex: 2.3;
   box-shadow: rgba(0, 0, 0, 0.35) 0px 7px 29px 0px;
 }
 
 .digitora-cobra-strip:hover span {
-  opacity: 1;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .digitora-cobra-card {
+    height: auto;
+  }
+  .digitora-cobra-palette {
+    flex-direction: column;
+    height: auto;
+  }
+  .digitora-cobra-strip {
+    padding: 18px 14px;
+  }
+  .digitora-cobra-strip span {
+    opacity: 0.85;
+  }
+  .digitora-cobra-stats {
+    padding: 12px 18px;
+  }
 }
 
 .digitora-cobra-stats {
-  height: 18%;
+  height: 16%;
   width: 100%;
   background: #151819;
   border-top: 1px solid #303734;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.25em;
+  padding: 0 1.5em;
   box-sizing: border-box;
   color: #eef3e9;
   font-family: var(--font-mono);

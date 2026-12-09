@@ -71,7 +71,7 @@ export function N8nShowcaseSection() {
           </ScrollReveal>
 
           <ScrollReveal variant="fade-up" staggerSelector=".n8n-custom-card">
-            <CustomNodesGrid limit={3} />
+            <CustomNodesGrid />
           </ScrollReveal>
         </div>
       </div>

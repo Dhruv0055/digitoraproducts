@@ -1,29 +1,29 @@
 import type { Metadata } from "next";
-import { Silkscreen, Space_Mono, Space_Grotesk } from "next/font/google";
+import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileQuickBar } from "@/components/layout/MobileQuickBar";
 import { siteConfig } from "@/config/site";
 
-const silkscreen = Silkscreen({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-silkscreen",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-syne",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -109,7 +109,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${silkscreen.variable} ${spaceMono.variable} ${spaceGrotesk.variable}`}
+      className={`dark ${plusJakarta.variable} ${syne.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-obsidian text-studio-text font-sans antialiased">
         <script
