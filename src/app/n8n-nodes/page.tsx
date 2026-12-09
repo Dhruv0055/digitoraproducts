@@ -105,8 +105,8 @@ export default function N8nNodesPage() {
       <section className="relative z-10 border-t border-studio-line/70 py-16 sm:py-24">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
           <ScrollReveal
-            variant="scale-in"
-            className="rounded-3xl border border-mint/25 bg-gradient-to-br from-surface via-surface to-[#16241b] p-8 sm:p-14 text-center"
+            variant="fade-up"
+            className="py-4 text-center"
           >
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint mb-3">
               Custom Node Engineering

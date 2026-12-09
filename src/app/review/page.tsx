@@ -31,10 +31,10 @@ const reviewChecks = [
 
 export default function ReviewPage() {
   return (
-    <div className="relative min-h-screen bg-obsidian text-studio-text overflow-hidden">
+    <div className="relative bg-obsidian text-studio-text overflow-hidden">
       <ScrollAmbientLight />
 
-      <section className="relative z-10 py-16 sm:py-24 lg:py-28">
+      <section className="relative z-10 py-14 sm:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <ScrollReveal variant="fade-right" className="lg:col-span-6 space-y-5">

@@ -60,14 +60,9 @@ export function SelectedWorkSection() {
               </div>
 
               <div className="flex items-center justify-between gap-4 pt-4">
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-studio-text group-hover:text-mint transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-studio-muted line-clamp-2">
-                    {project.description}
-                  </p>
-                </div>
+                <h3 className="font-display text-xl font-semibold text-studio-text group-hover:text-mint transition-colors">
+                  {project.title}
+                </h3>
 
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-studio-line text-mint transition-all group-hover:border-mint group-hover:bg-mint group-hover:text-obsidian">
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

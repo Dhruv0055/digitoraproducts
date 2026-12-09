@@ -109,11 +109,7 @@ export function ProjectPosterCard({
           </h3>
         </div>
 
-        <p className="text-[15px] sm:text-base leading-relaxed text-charcoal/80">
-          {project.description}
-        </p>
-
-        <div className="border-t border-crimson/40 pt-3 flex flex-wrap items-center justify-between gap-4">
+        <div className="border-t border-mint/30 pt-3 flex flex-wrap items-center justify-between gap-4">
           <Link
             href={project.caseStudyUrl}
             className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-charcoal hover:text-crimson transition-colors"

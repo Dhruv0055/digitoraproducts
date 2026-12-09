@@ -64,9 +64,6 @@ export function ServicesDirectorySection() {
                     >
                       {service.title}
                     </h3>
-                    <p className="mt-1.5 text-sm text-studio-muted leading-relaxed">
-                      {service.shortDescription}
-                    </p>
                   </div>
 
                   <span

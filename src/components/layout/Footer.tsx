@@ -65,7 +65,7 @@ export function Footer() {
                 className="group relative inline-flex flex-col items-center justify-center rounded-full border-[4px] border-obsidian bg-mint px-10 py-5 sm:px-14 sm:py-6 text-obsidian shadow-[0_12px_0_#070a08] transition-all hover:translate-y-1 hover:shadow-[0_8px_0_#070a08] active:translate-y-2 active:shadow-[0_4px_0_#070a08]"
               >
                 <span className="font-display text-2xl sm:text-4xl font-bold tracking-tight">
-                  Book a Message
+                  Let&apos;s make together
                 </span>
                 <svg
                   viewBox="0 0 200 14"

@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 
 export default function WalkthroughPage() {
   return (
-    <div className="relative min-h-screen bg-obsidian text-studio-text overflow-hidden">
+    <div className="relative bg-obsidian text-studio-text overflow-hidden">
       <ScrollAmbientLight />
 
-      <section className="relative z-10 py-16 sm:py-24 lg:py-28">
+      <section className="relative z-10 py-14 sm:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
           <ScrollReveal variant="blur-in" className="text-center max-w-2xl mx-auto mb-16 space-y-4">
             <div className="inline-flex items-center gap-1.5 h-8" aria-hidden="true">
