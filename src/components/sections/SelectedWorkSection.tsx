@@ -20,9 +20,6 @@ export function SelectedWorkSection() {
           variant="fade-up"
           className="text-center max-w-2xl mx-auto mb-14 space-y-3"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint">
-            Selected Work
-          </p>
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text">
             Digital systems shipped for{" "}
             <span className="text-mint">real businesses.</span>

@@ -91,9 +91,6 @@ export function ServicesDirectorySection() {
           className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between mb-12"
         >
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint mb-3">
-              Our services
-            </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text">
               What we <span className="text-mint">build.</span>
             </h2>

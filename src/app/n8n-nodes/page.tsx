@@ -22,9 +22,6 @@ export default function N8nNodesPage() {
       <section className="relative z-10 border-b border-studio-line/70 pt-14 pb-16 sm:pt-20 sm:pb-24">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
           <ScrollReveal variant="blur-in" className="max-w-3xl space-y-5">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-mint">
-              DIGITORA Automation Architecture
-            </p>
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-studio-text leading-[1.03]">
               Production <span className="text-mint">n8n workflows</span> &amp;
               custom nodes.
@@ -58,9 +55,6 @@ export default function N8nNodesPage() {
       <section className="relative z-10 py-16 sm:py-24">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
           <ScrollReveal variant="fade-up" className="mb-10 max-w-2xl space-y-2">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint">
-              Live Execution Canvas
-            </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
               Switch between real production pipelines.
             </h2>
@@ -83,9 +77,6 @@ export default function N8nNodesPage() {
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
           <ScrollReveal variant="fade-up" className="mb-12 max-w-2xl space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint">
-              @digitora/n8n-nodes-*
-            </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight">
               Custom n8n Nodes Library
             </h2>
@@ -108,9 +99,6 @@ export default function N8nNodesPage() {
             variant="fade-up"
             className="py-4 text-center"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint mb-3">
-              Custom Node Engineering
-            </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text max-w-2xl mx-auto">
               Need a custom n8n node for your internal API?
             </h2>

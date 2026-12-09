@@ -25,9 +25,6 @@ export function AboutStudioSection() {
             </h2>
           </div>
           <div className="md:col-span-6 space-y-3">
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-mint">
-              Studio Philosophy
-            </span>
             <p className="text-lg sm:text-2xl text-studio-text/90 leading-snug tracking-tight">
               We design the website your customers see and engineer the n8n
               follow-up system your team relies on behind it.

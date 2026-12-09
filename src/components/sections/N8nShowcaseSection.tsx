@@ -19,9 +19,6 @@ export function N8nShowcaseSection() {
           className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12"
         >
           <div className="max-w-2xl space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint">
-              n8n Automation Studio
-            </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text leading-[1.06]">
               Real n8n workflows &amp;{" "}
               <span className="text-mint">custom nodes.</span>

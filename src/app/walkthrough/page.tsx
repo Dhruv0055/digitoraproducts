@@ -29,9 +29,6 @@ export default function WalkthroughPage() {
                 />
               ))}
             </div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint">
-              Project Walkthrough
-            </p>
             <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight">
               From enquiry to <span className="text-mint">follow-up.</span>
             </h1>
