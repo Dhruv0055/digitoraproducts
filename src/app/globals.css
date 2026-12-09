@@ -20,8 +20,8 @@
   --color-charcoal: #eef3e9;
   --color-offwhite: #ffffff;
 
-  --font-display: var(--font-syne), var(--font-jakarta), system-ui, sans-serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
