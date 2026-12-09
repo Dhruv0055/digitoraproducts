@@ -70,10 +70,10 @@ export function Navbar() {
             <span>DIGITORA</span>
           </Link>
 
-          {/* Studio Pill Navigation */}
+          {/* Clean Borderless Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-1 rounded-xl border border-white/[0.07] bg-white/[0.02] p-1"
+            className="hidden lg:flex items-center gap-7"
           >
             {siteConfig.navLinks.map((item) => {
               const isActive =
@@ -85,10 +85,11 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition-all ${
+                  data-active={isActive}
+                  className={`nav-link-underline text-[14px] font-medium transition-colors ${
                     isActive
-                      ? "bg-mint/15 text-mint"
-                      : "text-studio-muted hover:bg-white/[0.04] hover:text-studio-text"
+                      ? "text-mint"
+                      : "text-studio-muted hover:text-studio-text"
                   }`}
                 >
                   {item.label}

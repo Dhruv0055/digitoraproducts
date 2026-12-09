@@ -23,6 +23,7 @@
   --font-display: var(--font-outfit), system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-retro: var(--font-share-tech), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -216,11 +217,13 @@
 }
 
 .digitora-cobra-strip span {
+  max-height: 0;
+  overflow: hidden;
   opacity: 0;
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.35;
-  transition: opacity 0.16s linear;
+  transition: opacity 0.16s linear, max-height 0.18s linear;
   word-break: break-word;
 }
 
@@ -255,6 +258,7 @@
 }
 
 .digitora-cobra-strip:hover span {
+  max-height: 80px;
   opacity: 0.9;
 }
 

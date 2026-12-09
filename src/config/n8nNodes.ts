@@ -72,7 +72,7 @@ export const n8nWorkflowPresets: N8nWorkflowPreset[] = [
       },
       {
         id: "ai-qualifier",
-        name: "Digitora Lead Scorer",
+        name: "Lead Scorer",
         subLabel: "Custom AI Node",
         type: "custom",
         packageLabel: "@digitora/n8n-nodes-lead-scorer",
@@ -110,7 +110,7 @@ export const n8nWorkflowPresets: N8nWorkflowPreset[] = [
       },
       {
         id: "whatsapp-node",
-        name: "Digitora WhatsApp AI",
+        name: "WhatsApp AI",
         subLabel: "Instant Reply",
         type: "custom",
         packageLabel: "@digitora/n8n-nodes-whatsapp-ai",
@@ -129,7 +129,7 @@ export const n8nWorkflowPresets: N8nWorkflowPreset[] = [
       },
       {
         id: "crm-sync",
-        name: "Digitora CRM Sync",
+        name: "CRM Sync",
         subLabel: "Supabase + Slack",
         type: "action",
         packageLabel: "@digitora/n8n-nodes-crm-sync",
@@ -183,7 +183,7 @@ export const n8nWorkflowPresets: N8nWorkflowPreset[] = [
       },
       {
         id: "clinic-node",
-        name: "Digitora Clinic Booking",
+        name: "Clinic Booking",
         subLabel: "Custom Slot Engine",
         type: "custom",
         packageLabel: "@digitora/n8n-nodes-clinic-booking",
@@ -220,7 +220,7 @@ export const n8nWorkflowPresets: N8nWorkflowPreset[] = [
       },
       {
         id: "patient-wa",
-        name: "Digitora WhatsApp AI",
+        name: "WhatsApp AI",
         subLabel: "Bilingual Reminder",
         type: "custom",
         packageLabel: "@digitora/n8n-nodes-whatsapp-ai",
@@ -272,7 +272,7 @@ export const n8nWorkflowPresets: N8nWorkflowPreset[] = [
       },
       {
         id: "gst-node",
-        name: "Digitora GST Invoice",
+        name: "GST Invoice",
         subLabel: "Custom Tax Node",
         type: "custom",
         packageLabel: "@digitora/n8n-nodes-gst-invoice",
@@ -292,7 +292,7 @@ export const n8nWorkflowPresets: N8nWorkflowPreset[] = [
       },
       {
         id: "ledger-sync",
-        name: "Digitora CRM Sync",
+        name: "CRM Sync",
         subLabel: "Email + Ledger",
         type: "action",
         packageLabel: "@digitora/n8n-nodes-crm-sync",
@@ -320,7 +320,7 @@ export const customDigitoraNodes: CustomN8nNodeSpec[] = [
   {
     id: "whatsapp-ai",
     packageName: "@digitora/n8n-nodes-whatsapp-ai",
-    displayName: "Digitora WhatsApp AI",
+    displayName: "WhatsApp AI",
     category: "Messaging & AI",
     version: "v2.4.0",
     latency: "~180ms",
@@ -338,7 +338,7 @@ export const customDigitoraNodes: CustomN8nNodeSpec[] = [
   {
     id: "lead-scorer",
     packageName: "@digitora/n8n-nodes-lead-scorer",
-    displayName: "Digitora Lead Scorer",
+    displayName: "Lead Scorer",
     category: "AI Qualification",
     version: "v1.9.2",
     latency: "~220ms",
@@ -355,7 +355,7 @@ export const customDigitoraNodes: CustomN8nNodeSpec[] = [
   {
     id: "clinic-booking",
     packageName: "@digitora/n8n-nodes-clinic-booking",
-    displayName: "Digitora Clinic Booking",
+    displayName: "Clinic Booking",
     category: "Healthcare Ops",
     version: "v1.5.0",
     latency: "~95ms",
@@ -372,7 +372,7 @@ export const customDigitoraNodes: CustomN8nNodeSpec[] = [
   {
     id: "gst-invoice",
     packageName: "@digitora/n8n-nodes-gst-invoice",
-    displayName: "Digitora GST Invoice",
+    displayName: "GST Invoice",
     category: "Finance & Billing",
     version: "v2.1.0",
     latency: "~110ms",
@@ -390,7 +390,7 @@ export const customDigitoraNodes: CustomN8nNodeSpec[] = [
   {
     id: "seo-auditor",
     packageName: "@digitora/n8n-nodes-seo-auditor",
-    displayName: "Digitora SEO Auditor",
+    displayName: "SEO Auditor",
     category: "Growth & Crawl",
     version: "v1.3.4",
     latency: "~310ms",
@@ -407,7 +407,7 @@ export const customDigitoraNodes: CustomN8nNodeSpec[] = [
   {
     id: "crm-sync",
     packageName: "@digitora/n8n-nodes-crm-sync",
-    displayName: "Digitora CRM Sync",
+    displayName: "CRM Sync",
     category: "Data & Pipelines",
     version: "v2.0.1",
     latency: "~65ms",

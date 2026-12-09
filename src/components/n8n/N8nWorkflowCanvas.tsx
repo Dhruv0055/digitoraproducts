@@ -124,7 +124,7 @@ export function N8nWorkflowCanvas({
   return (
     <div
       ref={containerRef}
-      className="rounded-2xl border border-studio-line bg-surface/95 overflow-hidden"
+      className="font-retro rounded-2xl border border-studio-line bg-surface/95 overflow-hidden"
     >
       {/* Clean n8n Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-studio-line bg-[#111514] px-4 py-3.5 sm:px-6">
@@ -132,7 +132,7 @@ export function N8nWorkflowCanvas({
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-studio-line bg-obsidian text-mint">
             <Workflow className="h-4 w-4" aria-hidden="true" />
           </div>
-          <span className="font-mono text-sm font-bold text-studio-text">
+          <span className="font-retro text-base tracking-wide text-studio-text">
             {preset.title}
           </span>
         </div>
@@ -279,10 +279,10 @@ export function N8nWorkflowCanvas({
                   ) : null}
                 </div>
 
-                <p className="text-xs font-semibold text-studio-text leading-tight truncate">
+                <p className="font-retro text-sm tracking-wide text-studio-text leading-tight truncate">
                   {node.name}
                 </p>
-                <p className="mt-1 font-mono text-[10px] text-studio-muted truncate">
+                <p className="mt-1 font-retro text-xs text-studio-muted truncate">
                   {node.subLabel}
                 </p>
               </div>

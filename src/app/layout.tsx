@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Outfit, DM_Sans, JetBrains_Mono, Share_Tech_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -24,6 +24,13 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-jetbrains",
+  display: "swap",
+});
+
+const shareTechMono = Share_Tech_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-share-tech",
   display: "swap",
 });
 
@@ -109,7 +116,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${outfit.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${outfit.variable} ${dmSans.variable} ${jetbrainsMono.variable} ${shareTechMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-obsidian text-studio-text font-sans antialiased">
         <script
