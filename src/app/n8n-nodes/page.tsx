@@ -19,14 +19,14 @@ export default function N8nNodesPage() {
       <ScrollAmbientLight />
 
       {/* Hero */}
-      <section className="relative z-10 border-b border-studio-line/70 pt-14 pb-16 sm:pt-20 sm:pb-24">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
-          <ScrollReveal variant="blur-in" className="max-w-3xl space-y-5">
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-studio-text leading-[1.03]">
+      <section className="relative z-10 flex min-h-[calc(100svh-5rem)] items-center border-b border-studio-line/70 py-14 sm:py-20">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
+          <ScrollReveal variant="blur-in" className="w-full space-y-6">
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight text-studio-text leading-[1.03]">
               Production <span className="text-mint">n8n workflows</span> &amp;
               custom nodes.
             </h1>
-            <p className="text-base sm:text-xl text-studio-muted leading-relaxed">
+            <p className="max-w-3xl text-base sm:text-xl text-studio-muted leading-relaxed">
               We don&apos;t just wire basic webhooks—we engineer custom TypeScript
               n8n nodes, multi-branch AI agents, and fault-tolerant CRM
               pipelines tailored to your business operations.
