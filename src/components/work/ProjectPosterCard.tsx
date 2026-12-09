@@ -59,7 +59,7 @@ export function ProjectPosterCard({
       {/* Clean Browser-Framed Screenshot Preview (zero text duplication) */}
       <Link
         href={project.caseStudyUrl}
-        className="group relative block border border-charcoal/25 bg-charcoal transition-colors duration-200 hover:border-crimson focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+        className="group relative block rounded-lg overflow-hidden bg-obsidian focus:outline-none focus-visible:ring-2 focus-visible:ring-mint"
       >
         <div className="flex items-center justify-between bg-charcoal px-3 py-2 border-b border-cream/10">
           <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -99,17 +99,14 @@ export function ProjectPosterCard({
       {/* Essential Project Information Only */}
       <div className="work-text-reveal mt-4 space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="font-display text-[1.55rem] sm:text-3xl lg:text-4xl uppercase tracking-tight text-charcoal leading-tight">
+          <h3 className="font-display text-[1.55rem] sm:text-3xl lg:text-4xl tracking-tight text-studio-text leading-tight">
             <Link
               href={project.caseStudyUrl}
-              className="hover:text-crimson transition-colors"
+              className="hover:text-mint transition-colors"
             >
               {project.title}
             </Link>
           </h3>
-          <span className="font-mono text-xs text-crimson">
-            {project.category}
-          </span>
         </div>
 
         <p className="text-[15px] sm:text-base leading-relaxed text-charcoal/80">

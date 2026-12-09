@@ -124,10 +124,10 @@ export function N8nWorkflowCanvas({
   return (
     <div
       ref={containerRef}
-      className="font-retro rounded-2xl border border-studio-line bg-surface/95 overflow-hidden"
+      className="font-retro w-full overflow-hidden"
     >
       {/* Clean n8n Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-studio-line bg-[#111514] px-4 py-3.5 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-studio-line/70 pb-4 mb-2">
         <div className="flex items-center gap-3">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-studio-line bg-obsidian text-mint">
             <Workflow className="h-4 w-4" aria-hidden="true" />
@@ -184,7 +184,7 @@ export function N8nWorkflowCanvas({
       </div>
 
       {/* n8n Dot-Grid Interactive Canvas */}
-      <div className="n8n-canvas-grid relative p-4 sm:p-6">
+      <div className="n8n-canvas-grid relative py-6 px-2 sm:px-4 rounded-xl">
         {/* Desktop Bezier Node Graph */}
         <div className="hidden md:block relative h-[300px] w-full">
           <svg

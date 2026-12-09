@@ -36,15 +36,15 @@ export function SelectedWorkSection() {
         <ScrollReveal
           variant="fade-up"
           staggerSelector=".work-card"
-          className="grid grid-cols-1 gap-6 md:grid-cols-2"
+          className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2"
         >
           {featured.map((project) => (
             <Link
               key={project.slug}
               href={`/work/${project.slug}`}
-              className="work-card group flex flex-col overflow-hidden rounded-2xl border border-studio-line bg-surface/90 transition-all duration-300 hover:-translate-y-1.5 hover:border-mint/50 hover:shadow-[0_20px_55px_rgba(0,0,0,0.5)]"
+              className="work-card group flex flex-col bg-transparent"
             >
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-obsidian">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-obsidian">
                 {project.image ? (
                   <Image
                     src={project.image}
@@ -59,12 +59,9 @@ export function SelectedWorkSection() {
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-4 p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-4 pt-4">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-mint">
-                    {project.category}
-                  </span>
-                  <h3 className="mt-1 font-display text-xl font-semibold text-studio-text group-hover:text-mint transition-colors">
+                  <h3 className="font-display text-xl font-semibold text-studio-text group-hover:text-mint transition-colors">
                     {project.title}
                   </h3>
                   <p className="mt-1 text-sm text-studio-muted line-clamp-2">
@@ -72,7 +69,7 @@ export function SelectedWorkSection() {
                   </p>
                 </div>
 
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-studio-line text-mint transition-all group-hover:border-mint group-hover:bg-mint group-hover:text-obsidian">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-studio-line text-mint transition-all group-hover:border-mint group-hover:bg-mint group-hover:text-obsidian">
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
@@ -80,10 +77,10 @@ export function SelectedWorkSection() {
           ))}
         </ScrollReveal>
 
-        <ScrollReveal variant="fade-up" className="mt-10 text-center">
+        <ScrollReveal variant="fade-up" className="mt-12 text-center">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 rounded-xl border border-studio-line bg-surface px-6 py-3 text-sm font-medium text-studio-text transition-colors hover:border-mint hover:text-mint"
+            className="inline-flex items-center gap-2 text-sm font-medium text-mint hover:underline underline-offset-4"
           >
             <span>Explore all {projects.length} projects</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -35,10 +35,10 @@ export function AboutStudioSection() {
           </div>
         </ScrollReveal>
 
-        {/* Studio Index Grid */}
+        {/* Studio Index Grid (Borderless Editorial Hairlines) */}
         <ScrollReveal
-          variant="scale-in"
-          className="rounded-2xl border border-studio-line bg-surface/60 overflow-hidden"
+          variant="fade-up"
+          className="border-y border-studio-line"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-studio-line">
             <Link

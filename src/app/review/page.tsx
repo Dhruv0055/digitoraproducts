@@ -64,12 +64,12 @@ export default function ReviewPage() {
             <ScrollReveal
               variant="fade-left"
               staggerSelector=".check-row"
-              className="lg:col-span-6 space-y-4"
+              className="lg:col-span-6 divide-y divide-studio-line border-y border-studio-line"
             >
               {reviewChecks.map((item) => (
                 <div
                   key={item.num}
-                  className="check-row rounded-2xl border border-studio-line bg-surface/90 p-6 transition-colors hover:border-mint/45"
+                  className="check-row py-6 transition-colors"
                 >
                   <div className="flex items-start gap-4">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-mint/15 font-mono text-xs font-semibold text-mint">

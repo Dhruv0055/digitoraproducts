@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 bg-obsidian text-studio-text pt-10 pb-8 px-4 sm:px-8 lg:px-12 border-t border-studio-line/70">
-      <div className="mx-auto max-w-[1380px] rounded-2xl border-2 border-studio-line bg-[#131715] p-5 sm:p-8 lg:p-10 shadow-[0_24px_80px_rgba(0,0,0,0.5)]">
+      <div className="mx-auto max-w-[1320px]">
         {/* Top Zone: Wavy-Edged Grid Banner (Bitesized Footer Architecture) */}
         <div className="relative overflow-hidden">
           {/* Top Sine-Wave Scallop Mask */}
@@ -65,7 +65,7 @@ export function Footer() {
                 className="group relative inline-flex flex-col items-center justify-center rounded-full border-[4px] border-obsidian bg-mint px-10 py-5 sm:px-14 sm:py-6 text-obsidian shadow-[0_12px_0_#070a08] transition-all hover:translate-y-1 hover:shadow-[0_8px_0_#070a08] active:translate-y-2 active:shadow-[0_4px_0_#070a08]"
               >
                 <span className="font-display text-2xl sm:text-4xl font-bold tracking-tight">
-                  Book a Call
+                  Book a Message
                 </span>
                 <svg
                   viewBox="0 0 200 14"

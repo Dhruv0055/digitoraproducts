@@ -44,12 +44,12 @@ export default function WalkthroughPage() {
           <ScrollReveal
             variant="fade-up"
             staggerSelector=".step-card"
-            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+            className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4"
           >
             {processStages.map((step) => (
               <div
                 key={step.number}
-                className="step-card rounded-2xl border border-studio-line bg-surface/90 p-6 transition-all hover:border-mint/50"
+                className="step-card border-t-2 border-mint/60 pt-5 transition-colors"
               >
                 <span className="font-mono text-xs text-mint">
                   {step.number}
