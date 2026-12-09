@@ -145,48 +145,48 @@ export function TechnologySection() {
   return (
     <section
       id="technologies"
-      className="relative z-10 border-b border-studio-line/70 bg-obsidian/80 py-20 sm:py-24"
+      className="relative z-10 bg-obsidian text-studio-text border-b border-studio-line/70"
     >
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 sm:py-24 lg:px-12">
         <ScrollReveal
           variant="fade-up"
-          className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-12"
+          className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end mb-12"
         >
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint mb-3">
-              Tech Stack
-            </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-studio-text">
-              Technologies we <span className="text-mint">build with.</span>
+          <div className="lg:col-span-8">
+            <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-bold leading-[0.95] tracking-[-0.02em] uppercase text-studio-text">
+              TECHNOLOGIES WE <span className="text-mint">USE</span>
             </h2>
           </div>
-          <p className="max-w-sm text-sm sm:text-base text-studio-muted">
-            Production frameworks, databases, and automation engines powering
-            every client system.
-          </p>
+
+          <div className="lg:col-span-4">
+            <p className="text-sm leading-relaxed text-studio-muted">
+              We select reliable frameworks, databases, and automation tools
+              suited to each project.
+            </p>
+          </div>
         </ScrollReveal>
 
         <ScrollReveal
           variant="fade-up"
-          staggerSelector=".tech-logo-card"
-          className="grid grid-cols-2 gap-3.5 sm:grid-cols-4 lg:grid-cols-8"
+          staggerSelector=".tech-cell"
+          className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-studio-line"
         >
           {siteConfig.technologies.map((tech) => (
             <div
               key={tech.name}
-              className="tech-logo-card group flex flex-col items-center justify-center gap-3 rounded-xl border border-studio-line bg-surface/85 px-3 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-mint/55"
+              className="tech-cell group border-r border-b border-studio-line bg-obsidian p-5 transition-colors hover:bg-surface"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-studio-line bg-obsidian/80 transition-transform duration-300 group-hover:scale-110">
-                <TechLogo name={tech.name} />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-studio-text">
-                  {tech.name}
-                </p>
-                <p className="mt-0.5 font-mono text-[10px] text-studio-muted">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-studio-muted">
                   {tech.category}
                 </p>
+                <div className="transition-transform duration-300 group-hover:scale-110">
+                  <TechLogo name={tech.name} />
+                </div>
               </div>
+              <p className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-studio-text group-hover:text-mint transition-colors">
+                {tech.name}
+              </p>
             </div>
           ))}
         </ScrollReveal>

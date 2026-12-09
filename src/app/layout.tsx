@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import { Outfit, DM_Sans, JetBrains_Mono, Share_Tech_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Syne, JetBrains_Mono, Share_Tech_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileQuickBar } from "@/components/layout/MobileQuickBar";
 import { siteConfig } from "@/config/site";
 
-const outfit = Outfit({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-outfit",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-syne",
   display: "swap",
 });
 
@@ -116,7 +116,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${outfit.variable} ${dmSans.variable} ${jetbrainsMono.variable} ${shareTechMono.variable}`}
+      className={`dark ${plusJakarta.variable} ${syne.variable} ${jetbrainsMono.variable} ${shareTechMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-obsidian text-studio-text font-sans antialiased">
         <script
