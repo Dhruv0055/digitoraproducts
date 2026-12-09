@@ -1,12 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  async rewrites() {
-    return {
-      beforeFiles: [{ source: "/", destination: "/studio-home.html" }],
-      afterFiles: [],
-      fallback: [],
-    };
+  async redirects() {
+    return [{ source: "/", destination: "/studio-home.html", permanent: false }];
   },
   images: {
     formats: ["image/avif", "image/webp"],
