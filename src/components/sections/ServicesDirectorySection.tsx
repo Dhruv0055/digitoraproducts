@@ -7,8 +7,77 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { serviceCategories } from "@/config/services";
 
 export function ServicesDirectorySection() {
-  const [openSlug, setOpenSlug] = useState<string | null>(
-    serviceCategories[0]?.slug ?? null
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+
+  const leftColumn = serviceCategories.filter((_, idx) => idx % 2 === 0);
+  const rightColumn = serviceCategories.filter((_, idx) => idx % 2 === 1);
+
+  const renderColumn = (items: typeof serviceCategories) => (
+    <div className="flex flex-col">
+      {items.map((service) => {
+        const isOpen = openSlug === service.slug;
+
+        return (
+          <div
+            key={service.slug}
+            className="svc-card border-t border-studio-line"
+          >
+            <button
+              type="button"
+              onClick={() => setOpenSlug(isOpen ? null : service.slug)}
+              aria-expanded={isOpen}
+              className="flex w-full items-center justify-between gap-4 py-5 text-left group"
+            >
+              <h3
+                className={`font-display text-xl sm:text-2xl font-semibold tracking-tight transition-colors ${
+                  isOpen
+                    ? "text-mint"
+                    : "text-studio-text group-hover:text-mint"
+                }`}
+              >
+                {service.title}
+              </h3>
+
+              <span
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                  isOpen
+                    ? "rotate-45 border-mint bg-mint/15 text-mint"
+                    : "border-studio-line text-mint"
+                }`}
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </button>
+
+            {isOpen && (
+              <div className="pb-6 space-y-3">
+                <p className="font-mono text-xs text-mint-soft/85">
+                  {service.subServices.slice(0, 3).join(" · ")}
+                </p>
+                <div className="flex flex-wrap items-center gap-5 pt-1 text-sm">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex items-center gap-1 text-mint hover:underline underline-offset-4"
+                  >
+                    <span>Service details</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(
+                      service.title
+                    )}`}
+                    className="inline-flex items-center gap-1 text-studio-text hover:text-mint hover:underline underline-offset-4"
+                  >
+                    <span>Discuss this service</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 
   return (
@@ -38,73 +107,10 @@ export function ServicesDirectorySection() {
         <ScrollReveal
           variant="fade-up"
           staggerSelector=".svc-card"
-          className="grid grid-cols-1 gap-x-10 md:grid-cols-2"
+          className="grid grid-cols-1 gap-x-10 md:grid-cols-2 items-start"
         >
-          {serviceCategories.map((service) => {
-            const isOpen = openSlug === service.slug;
-
-            return (
-              <div
-                key={service.slug}
-                className="svc-card border-t border-studio-line"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenSlug(isOpen ? null : service.slug)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-start justify-between gap-4 py-5 text-left group"
-                >
-                  <div>
-                    <h3
-                      className={`font-display text-xl sm:text-2xl font-semibold tracking-tight transition-colors ${
-                        isOpen
-                          ? "text-mint"
-                          : "text-studio-text group-hover:text-mint"
-                      }`}
-                    >
-                      {service.title}
-                    </h3>
-                  </div>
-
-                  <span
-                    className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                      isOpen
-                        ? "rotate-45 border-mint bg-mint/15 text-mint"
-                        : "border-studio-line text-mint"
-                    }`}
-                  >
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="pb-6 space-y-3">
-                    <p className="font-mono text-xs text-mint-soft/85">
-                      {service.subServices.slice(0, 3).join(" · ")}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-5 pt-1 text-sm">
-                      <Link
-                        href={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-1 text-mint hover:underline underline-offset-4"
-                      >
-                        <span>Service details</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                      <Link
-                        href={`/contact?service=${encodeURIComponent(
-                          service.title
-                        )}`}
-                        className="inline-flex items-center gap-1 text-studio-text hover:text-mint hover:underline underline-offset-4"
-                      >
-                        <span>Discuss this service</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {renderColumn(leftColumn)}
+          {renderColumn(rightColumn)}
         </ScrollReveal>
       </div>
     </section>
