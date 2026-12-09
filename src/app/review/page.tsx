@@ -44,7 +44,7 @@ export default function ReviewPage() {
               </h1>
               <p className="text-base sm:text-lg text-studio-muted leading-relaxed">
                 Get a focused 3-point audit of the path from your homepage to
-                your first customer conversation—plus actionable n8n automation
+                your first customer conversation, plus actionable n8n automation
                 recommendations.
               </p>
               <div className="pt-2">

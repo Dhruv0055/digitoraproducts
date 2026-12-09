@@ -5,6 +5,7 @@ MIT License, Copyright (c) https://codepen.io/arsh-shaikh/pen/ZELZwWq?editors=11
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { customDigitoraNodes } from "@/config/n8nNodes";
 
 interface CustomNodesGridProps {
@@ -18,11 +19,15 @@ export function CustomNodesGrid({ limit }: CustomNodesGridProps) {
     <div className="n8n-custom-card digitora-cobra-card">
       <div className="digitora-cobra-palette">
         {nodes.map((node) => (
-          <div key={node.id} className="digitora-cobra-strip">
+          <Link
+            key={node.id}
+            href="/contact?service=AI%20Automation"
+            className="digitora-cobra-strip"
+          >
             <strong>{node.displayName}</strong>
             <span>{node.packageName}</span>
             <span>{node.operations.slice(0, 2).join(" · ")}</span>
-          </div>
+          </Link>
         ))}
       </div>
       <div className="digitora-cobra-stats">

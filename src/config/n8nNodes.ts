@@ -349,7 +349,7 @@ export const customDigitoraNodes: CustomN8nNodeSpec[] = [
     sampleOutput: {
       score: 94,
       tier: "Priority",
-      suggestedOwner: "Dhruv — Studio Lead",
+      suggestedOwner: "Dhruv, Studio Lead",
     },
   },
   {

@@ -46,7 +46,7 @@ export function AboutStudioSection() {
                 <span className="font-display text-4xl font-bold text-studio-text">
                   {String(projects.length).padStart(2, "0")}
                 </span>
-                <ArrowUpRight className="h-5 w-5 text-mint transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-5 w-5 text-mint" />
               </div>
               <span className="text-sm text-studio-muted">
                 Portfolio projects
@@ -61,7 +61,7 @@ export function AboutStudioSection() {
                 <span className="font-display text-4xl font-bold text-studio-text">
                   {String(customDigitoraNodes.length).padStart(2, "0")}
                 </span>
-                <ArrowUpRight className="h-5 w-5 text-mint transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-5 w-5 text-mint" />
               </div>
               <span className="text-sm text-studio-muted">
                 Custom n8n nodes
@@ -76,7 +76,7 @@ export function AboutStudioSection() {
                 <span className="font-display text-4xl font-bold text-studio-text">
                   03
                 </span>
-                <ArrowUpRight className="h-5 w-5 text-mint transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-5 w-5 text-mint" />
               </div>
               <span className="text-sm text-studio-muted">
                 Checks in a free review
@@ -91,7 +91,7 @@ export function AboutStudioSection() {
                 <span className="font-display text-4xl font-bold text-studio-text">
                   {String(serviceCategories.length).padStart(2, "0")}
                 </span>
-                <ArrowUpRight className="h-5 w-5 text-mint transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-5 w-5 text-mint" />
               </div>
               <span className="text-sm text-studio-muted">Studio services</span>
             </Link>

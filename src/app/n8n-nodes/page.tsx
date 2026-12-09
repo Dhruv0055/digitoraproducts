@@ -27,9 +27,8 @@ export default function N8nNodesPage() {
               custom nodes.
             </h1>
             <p className="max-w-3xl text-base sm:text-xl text-studio-muted leading-relaxed">
-              We don&apos;t just wire basic webhooks—we engineer custom TypeScript
-              n8n nodes, multi-branch AI agents, and fault-tolerant CRM
-              pipelines tailored to your business operations.
+              We build custom TypeScript n8n nodes, AI chatbot workflows, and
+              CRM pipelines tailored to your business operations.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
