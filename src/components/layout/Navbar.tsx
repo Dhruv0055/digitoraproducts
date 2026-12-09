@@ -57,15 +57,15 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-studio-line/60 bg-obsidian/80 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-studio-line bg-obsidian">
         <div className="mx-auto flex h-16 md:h-20 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
           <Link
             href="/"
             aria-label="DIGITORA Home"
             className="inline-flex items-center gap-2.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-offwhite"
           >
-            <span className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#d1ffca] to-[#6ce882] shadow-[0_0_16px_rgba(152,249,159,0.28)]">
-              <span className="h-4 w-4 rounded-r-full border-[2.5px] border-[#132819]" />
+            <span className="relative flex h-7 w-7 items-center justify-center rounded-md bg-mint">
+              <span className="h-4 w-4 rounded-r-full border-[2.5px] border-obsidian" />
             </span>
             <span>DIGITORA</span>
           </Link>
@@ -108,12 +108,10 @@ export function Navbar() {
 
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-2.5 rounded-xl bg-[#eef3e9] p-1 pl-3.5 text-xs sm:text-sm font-semibold text-[#131d15] shadow-[0_2px_10px_rgba(171,255,172,0.12)] transition-all hover:bg-white"
+              className="hidden sm:inline-flex items-center gap-2.5 rounded-md bg-mint px-4 py-2 text-xs sm:text-sm font-semibold text-obsidian transition-colors hover:bg-offwhite"
             >
               <span>Start a project</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#a5ffa9] to-[#6ae783] text-[#15351e]">
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
             <button

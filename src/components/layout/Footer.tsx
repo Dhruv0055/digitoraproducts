@@ -135,11 +135,17 @@ export function Footer() {
             <Link href="/walkthrough" className="hover:text-mint transition-colors">
               Walkthrough
             </Link>
+            <Link href="/contact" className="hover:text-mint transition-colors">
+              Contact
+            </Link>
             <Link href="/privacy-policy" className="hover:text-mint transition-colors">
-              Privacy
+              Privacy Policy
             </Link>
             <Link href="/terms-of-service" className="hover:text-mint transition-colors">
               Terms
+            </Link>
+            <Link href="/refund-policy" className="hover:text-mint transition-colors">
+              Refund Policy
             </Link>
           </div>
 
