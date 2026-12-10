@@ -31,7 +31,7 @@ export function WorkGalleryClient() {
         <div className="border-b border-charcoal/25 pb-10 mb-14 space-y-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <h1 className="font-display text-[clamp(3.75rem,9vw,8.5rem)] leading-[0.88] tracking-[-0.02em] uppercase">
+              <h1 className="font-display text-[clamp(2.35rem,11vw,3.75rem)] sm:text-[clamp(3.75rem,9vw,8.5rem)] leading-[0.88] tracking-[-0.02em] uppercase">
                 <span className="block text-charcoal">SELECTED</span>
                 <span className="block text-crimson">WORK</span>
               </h1>
@@ -57,7 +57,7 @@ export function WorkGalleryClient() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveFilter(category)}
-                  className={`relative pb-1 font-mono text-xs uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson ${
+                  className={`relative min-h-[44px] sm:min-h-0 inline-flex items-center pb-1 font-mono text-xs uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson ${
                     isSelected
                       ? "text-crimson border-b-2 border-crimson font-medium"
                       : "text-charcoal/65 hover:text-charcoal border-b-2 border-transparent"

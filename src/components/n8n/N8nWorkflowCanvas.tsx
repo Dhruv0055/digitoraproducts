@@ -145,7 +145,7 @@ export function N8nWorkflowCanvas({
                   key={item.id}
                   type="button"
                   onClick={() => setPresetId(item.id)}
-                  className={`rounded-lg px-3 py-1.5 font-mono text-xs transition-all ${
+                  className={`min-h-[44px] sm:min-h-0 rounded-lg px-3 py-1.5 font-mono text-xs transition-all ${
                     item.id === preset.id
                       ? "bg-mint text-obsidian font-bold"
                       : "border border-studio-line bg-obsidian/70 text-studio-muted hover:text-studio-text"
@@ -161,7 +161,7 @@ export function N8nWorkflowCanvas({
             type="button"
             onClick={runExecution}
             disabled={isRunning}
-            className="inline-flex items-center gap-2 rounded-lg bg-mint px-3.5 py-2 font-mono text-xs font-bold text-obsidian transition-all hover:bg-mint-bright disabled:opacity-60"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 rounded-lg bg-mint px-3.5 py-2 font-mono text-xs font-bold text-obsidian transition-all hover:bg-mint-bright disabled:opacity-60"
           >
             {isRunning ? (
               <>

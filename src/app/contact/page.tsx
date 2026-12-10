@@ -56,10 +56,10 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
                 <a
                   href={siteConfig.emailHref}
-                  className="flex items-center gap-3 rounded-xl border border-studio-line/70 bg-obsidian/60 p-3.5 text-sm text-studio-text transition-colors hover:border-mint/50 hover:text-mint"
+                  className="flex min-h-[44px] items-center gap-3 rounded-xl border border-studio-line/70 bg-obsidian/60 p-3.5 text-xs sm:text-sm text-studio-text transition-colors hover:border-mint/50 hover:text-mint min-w-0"
                 >
                   <Mail className="h-4 w-4 text-mint shrink-0" />
-                  <span>{siteConfig.email}</span>
+                  <span className="min-w-0 break-all sm:break-normal">{siteConfig.email}</span>
                 </a>
 
                 <a

@@ -174,15 +174,15 @@ export function TechnologySection() {
           {siteConfig.technologies.map((tech) => (
             <div
               key={tech.name}
-              className="tech-cell border-r border-b border-studio-line bg-obsidian p-3.5 sm:p-5"
+              className="tech-cell border-r border-b border-studio-line bg-obsidian p-3 sm:p-5 min-w-0"
             >
-              <div className="flex items-center justify-between gap-1.5 mb-2 sm:mb-3">
-                <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.12em] text-studio-muted truncate">
+              <div className="flex items-center justify-between gap-1 mb-2 sm:mb-3">
+                <p className="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.04em] sm:tracking-[0.12em] text-studio-muted whitespace-nowrap">
                   {tech.category}
                 </p>
                 <TechLogo name={tech.name} />
               </div>
-              <p className="font-display text-base sm:text-2xl font-bold uppercase tracking-tight text-studio-text">
+              <p className="font-display text-[13px] sm:text-2xl font-bold uppercase tracking-tight text-studio-text whitespace-nowrap">
                 {tech.name}
               </p>
             </div>

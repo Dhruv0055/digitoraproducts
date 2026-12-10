@@ -121,7 +121,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label="Open navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-studio-line bg-surface text-studio-text lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-studio-line bg-surface text-studio-text lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>

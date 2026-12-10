@@ -43,26 +43,30 @@ export function ScrollReveal({
     ).matches;
     if (prefersReducedMotion) return;
 
+    const isMobile = window.innerWidth < 768;
+
     const fromVars: gsap.TweenVars = {
       opacity: 0,
-      duration,
-      delay,
+      duration: isMobile ? Math.min(duration, 0.45) : duration,
+      delay: isMobile ? 0 : delay,
       ease: "power3.out",
       clearProps: "transform,opacity,filter",
     };
 
     if (variant === "fade-up") {
-      fromVars.y = yOffset;
+      fromVars.y = isMobile ? Math.min(yOffset, 16) : yOffset;
     } else if (variant === "fade-left") {
-      fromVars.x = -32;
+      fromVars.x = isMobile ? -16 : -32;
     } else if (variant === "fade-right") {
-      fromVars.x = 32;
+      fromVars.x = isMobile ? 16 : 32;
     } else if (variant === "scale-in") {
-      fromVars.scale = 0.94;
-      fromVars.y = 16;
+      fromVars.scale = isMobile ? 0.97 : 0.94;
+      fromVars.y = isMobile ? 10 : 16;
     } else if (variant === "blur-in") {
-      fromVars.y = 20;
-      fromVars.filter = "blur(8px)";
+      fromVars.y = isMobile ? 12 : 20;
+      if (!isMobile) {
+        fromVars.filter = "blur(8px)";
+      }
     }
 
     const ctx = gsap.context(() => {

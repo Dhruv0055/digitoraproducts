@@ -72,7 +72,7 @@ export function SelectedWorkSection() {
         <ScrollReveal variant="fade-up" className="mt-8 sm:mt-12 text-left sm:text-center">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 text-sm font-medium text-mint hover:underline underline-offset-4"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 text-sm font-medium text-mint hover:underline underline-offset-4"
           >
             <span>Explore all {projects.length} projects</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

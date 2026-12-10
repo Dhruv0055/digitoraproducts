@@ -9,7 +9,7 @@ export function ScrollAmbientLight() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || window.innerWidth < 768) return;
 
     let currentProgress = 0;
     let targetProgress = 0;

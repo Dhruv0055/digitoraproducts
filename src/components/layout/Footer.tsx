@@ -62,9 +62,9 @@ export function Footer() {
               {/* Center Hero CTA Pill with 3D Extrusion */}
               <Link
                 href="/contact"
-                className="group relative inline-flex flex-col items-center justify-center rounded-full border-[4px] border-obsidian bg-mint px-10 py-5 sm:px-14 sm:py-6 text-obsidian shadow-[0_12px_0_#070a08] transition-all hover:translate-y-1 hover:shadow-[0_8px_0_#070a08] active:translate-y-2 active:shadow-[0_4px_0_#070a08]"
+                className="group relative inline-flex flex-col items-center justify-center rounded-full border-[4px] border-obsidian bg-mint px-7 py-4 sm:px-14 sm:py-6 text-obsidian shadow-[0_12px_0_#070a08] transition-all hover:translate-y-1 hover:shadow-[0_8px_0_#070a08] active:translate-y-2 active:shadow-[0_4px_0_#070a08]"
               >
-                <span className="font-display text-2xl sm:text-4xl font-bold tracking-tight">
+                <span className="font-display text-xl sm:text-4xl font-bold tracking-tight whitespace-nowrap">
                   Let&apos;s make together
                 </span>
                 <svg
@@ -122,29 +122,29 @@ export function Footer() {
 
         {/* Middle-Right Tagline Block */}
         <div className="mt-10 sm:mt-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-studio-muted">
-            <Link href="/services" className="hover:text-mint transition-colors">
+          <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-studio-muted">
+            <Link href="/services" className="inline-flex min-h-[44px] sm:min-h-0 items-center hover:text-mint transition-colors">
               Services
             </Link>
-            <Link href="/work" className="hover:text-mint transition-colors">
+            <Link href="/work" className="inline-flex min-h-[44px] sm:min-h-0 items-center hover:text-mint transition-colors">
               Our Work
             </Link>
-            <Link href="/n8n-nodes" className="hover:text-mint transition-colors">
+            <Link href="/n8n-nodes" className="inline-flex min-h-[44px] sm:min-h-0 items-center hover:text-mint transition-colors">
               n8n Nodes
             </Link>
-            <Link href="/walkthrough" className="hover:text-mint transition-colors">
+            <Link href="/walkthrough" className="inline-flex min-h-[44px] sm:min-h-0 items-center hover:text-mint transition-colors">
               Walkthrough
             </Link>
-            <Link href="/contact" className="hover:text-mint transition-colors">
+            <Link href="/contact" className="inline-flex min-h-[44px] sm:min-h-0 items-center hover:text-mint transition-colors">
               Contact
             </Link>
-            <Link href="/privacy-policy" className="hover:text-mint transition-colors">
+            <Link href="/privacy-policy" className="inline-flex min-h-[44px] sm:min-h-0 items-center hover:text-mint transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms-of-service" className="hover:text-mint transition-colors">
+            <Link href="/terms-of-service" className="inline-flex min-h-[44px] sm:min-h-0 items-center hover:text-mint transition-colors">
               Terms
             </Link>
-            <Link href="/refund-policy" className="hover:text-mint transition-colors">
+            <Link href="/refund-policy" className="inline-flex min-h-[44px] sm:min-h-0 items-center hover:text-mint transition-colors">
               Refund Policy
             </Link>
           </div>
@@ -177,7 +177,7 @@ export function Footer() {
               <a
                 href={siteConfig.emailHref}
                 aria-label="Email DIGITORA"
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
+                className="flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -185,7 +185,7 @@ export function Footer() {
               <a
                 href={siteConfig.phoneHref}
                 aria-label="Call DIGITORA"
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
+                className="flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -195,7 +195,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="DIGITORA on Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
+                className="flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
               >
                 <svg
                   viewBox="0 0 24 24"

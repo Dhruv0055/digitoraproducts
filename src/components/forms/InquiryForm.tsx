@@ -225,7 +225,7 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
         autoComplete="tel"
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
-        placeholder="Phone / WhatsApp (Optional)"
+        placeholder="WhatsApp / Phone (opt.)"
         className="digitora-panther-input"
       />
 
@@ -237,7 +237,7 @@ export function InquiryForm({ defaultServices = [] }: InquiryFormProps) {
           required
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Tell us about your project *"
+          placeholder="Project details *"
           className="digitora-panther-input min-h-[96px] py-3"
         />
         {fieldErrors.description && (

@@ -94,11 +94,11 @@ export function HeroSection() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="DIGITORA on Instagram"
-            className="flex h-7 w-7 items-center justify-center rounded-full border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
+            className="flex h-11 w-11 sm:h-7 sm:w-7 items-center justify-center rounded-full border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
           >
             <svg
               viewBox="0 0 24 24"
-              className="h-3.5 w-3.5 fill-none stroke-current"
+              className="h-4 w-4 sm:h-3.5 sm:w-3.5 fill-none stroke-current"
               strokeWidth="1.8"
               aria-hidden="true"
             >
@@ -109,15 +109,15 @@ export function HeroSection() {
           <a
             href={siteConfig.emailHref}
             aria-label="Email DIGITORA"
-            className="flex h-7 w-7 items-center justify-center rounded-full border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
+            className="flex h-11 w-11 sm:h-7 sm:w-7 items-center justify-center rounded-full border border-studio-line text-studio-text transition-colors hover:border-mint hover:text-mint"
           >
-            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+            <Mail className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
           </a>
         </div>
 
         <a
           href="#services"
-          className="inline-flex items-center gap-1.5 text-studio-muted hover:text-mint transition-colors"
+          className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-studio-muted hover:text-mint transition-colors"
         >
           <span>Scroll to explore</span>
           <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />

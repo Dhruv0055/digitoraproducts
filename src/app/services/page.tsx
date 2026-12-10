@@ -14,7 +14,7 @@ export default function ServicesPage() {
     <>
       <section className="bg-cream text-charcoal border-b border-charcoal/20">
         <div className="mx-auto max-w-[1440px] px-4 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-20 lg:px-12">
-          <h1 className="font-display text-[clamp(3.75rem,9vw,8.5rem)] leading-[0.88] tracking-[-0.02em] uppercase">
+          <h1 className="font-display text-[clamp(2.35rem,11vw,3.75rem)] sm:text-[clamp(3.75rem,9vw,8.5rem)] leading-[0.88] tracking-[-0.02em] uppercase">
             <span className="block text-charcoal">OUR</span>
             <span className="block text-crimson">SERVICES.</span>
           </h1>
@@ -74,13 +74,13 @@ export default function ServicesPage() {
                   <div className="flex flex-wrap items-center gap-4 pt-2">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex items-center border border-charcoal bg-charcoal px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-cream transition-colors hover:border-crimson hover:bg-crimson"
+                      className="inline-flex min-h-[44px] items-center border border-charcoal bg-charcoal px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-cream transition-colors hover:border-crimson hover:bg-crimson"
                     >
                       VIEW SERVICE DETAILS ↗
                     </Link>
                     <Link
                       href={`/contact?service=${encodeURIComponent(service.title)}`}
-                      className="inline-flex items-center border border-charcoal/40 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-charcoal transition-colors hover:border-crimson hover:text-crimson"
+                      className="inline-flex min-h-[44px] items-center border border-charcoal/40 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-charcoal transition-colors hover:border-crimson hover:text-crimson"
                     >
                       {service.ctaLabel} ↗
                     </Link>
