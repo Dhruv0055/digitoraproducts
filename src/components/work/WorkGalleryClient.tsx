@@ -8,14 +8,6 @@ import {
 } from "@/config/projects";
 import { ProjectPosterCard } from "@/components/work/ProjectPosterCard";
 
-const EDITORIAL_SPANS = [
-  { span: "lg:col-span-7", isWide: true },
-  { span: "lg:col-span-5 lg:mt-16", isWide: false },
-  { span: "lg:col-span-5 lg:mt-14", isWide: false },
-  { span: "lg:col-span-7", isWide: true },
-  { span: "lg:col-span-10 lg:col-start-2 lg:mt-6", isWide: true },
-];
-
 export function WorkGalleryClient() {
   const [activeFilter, setActiveFilter] =
     useState<WorkFilterCategory>("All Projects");
@@ -70,23 +62,14 @@ export function WorkGalleryClient() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-14 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-20">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:gap-x-10 lg:gap-y-14">
           {filteredProjects.map((project, idx) => {
-            const layout =
-              filteredProjects.length === 1
-                ? { span: "lg:col-span-10", isWide: true }
-                : EDITORIAL_SPANS[idx] || {
-                    span: idx % 2 === 0 ? "lg:col-span-6" : "lg:col-span-6 lg:mt-10",
-                    isWide: false,
-                  };
-
             return (
               <ProjectPosterCard
                 key={project.id}
                 project={project}
                 priority={idx < 2}
-                isWide={layout.isWide}
-                className={layout.span}
+                isWide={false}
               />
             );
           })}
