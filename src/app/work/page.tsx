@@ -5,7 +5,7 @@ import { ProjectNextCtaSection } from "@/components/sections/ProjectNextCtaSecti
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Explore DIGITORA's selected websites, digital platforms, and custom software architectures including Jivani Skin Clinic, Praval Jewels, Ryqon Digitals, Mahadev Fitness Gym, and QR Cafe & Dine Management.",
+    "Explore DIGITORA's selected websites, digital platforms, custom software, and AI automation projects including the AI Invoice Processing Lab.",
   alternates: { canonical: "/work" },
 };
 

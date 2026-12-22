@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { InvoiceWorkflowPreview } from "@/components/work/InvoiceWorkflowPreview";
 import {
   getAdjacentProjects,
   getProjectBySlug,
@@ -56,6 +57,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   const { prev, next } = getAdjacentProjects(project.slug);
   const isArchitecture = project.status === "Architecture Preview";
+  const isInvoice = project.slug === "ai-invoice-processing-lab";
 
   return (
     <>
@@ -118,7 +120,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <span className="w-6" aria-hidden="true" />
             </div>
 
-            {project.image && !isArchitecture ? (
+            {isInvoice ? (
+              <div className="relative w-full aspect-video max-h-[620px]">
+                <InvoiceWorkflowPreview />
+              </div>
+            ) : project.image && !isArchitecture ? (
               <div className="relative w-full aspect-video bg-offwhite overflow-hidden">
                 <Image
                   src={project.image}
@@ -182,6 +188,46 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   {project.solution}
                 </p>
               </div>
+
+              {isInvoice && (
+                <div id="architecture" className="scroll-mt-24 border border-charcoal/25 bg-offwhite p-5 sm:p-8 space-y-5">
+                  <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-burgundy">
+                    Workflow architecture
+                  </h2>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {[
+                      { title: "PDF intake", desc: "An upload form accepts a text-based invoice and extracts its readable content." },
+                      { title: "Dual-mode extraction", desc: "Local rules process labeled fields; optional Gemini AI handles structured extraction, with an offline fallback on error." },
+                      { title: "Validation gate", desc: "Required fields, date format, currency and invoice arithmetic are checked. Missing or inconsistent values are flagged." },
+                      { title: "Reviewable output", desc: "Structured JSON and a readable results page present the extracted invoice fields. Every invoice requires human review." },
+                    ].map((step) => (
+                      <div key={step.title} className="border border-charcoal/20 bg-cream p-4">
+                        <h3 className="font-display text-xl uppercase text-charcoal">{step.title}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-charcoal/80">{step.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="border-t border-dashed border-charcoal/25 pt-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <h3 className="font-display text-2xl uppercase text-charcoal">Verified local test</h3>
+                      <span className="border border-crimson/40 px-2.5 py-1 font-mono text-xs text-crimson">Synthetic invoice</span>
+                    </div>
+                    <p className="mt-2 text-sm text-charcoal/80">Example Studio — DEMO-2026-001</p>
+                    <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                      {[["Subtotal", "₹10,000"], ["Tax", "₹1,800"], ["Total", "₹11,800"]].map(([label, value]) => (
+                        <div key={label} className="border border-charcoal/20 bg-cream p-3">
+                          <p className="text-xs text-charcoal/70">{label}</p>
+                          <p className="mt-1 font-display text-2xl text-charcoal">{value}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-3 text-sm font-medium text-crimson">Required fields and arithmetic passed; ready for human review.</p>
+                  </div>
+                  <p className="border-t border-charcoal/20 pt-4 text-sm leading-relaxed text-charcoal/75">
+                    This is a local workflow demonstration, not a publicly hosted invoice processor. Scanned or image-only PDFs need additional OCR; database storage, payment automation and external approval actions are not part of this version.
+                  </p>
+                </div>
+              )}
 
               {isArchitecture && (
                 <div

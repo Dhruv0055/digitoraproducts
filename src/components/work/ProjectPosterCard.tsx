@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectItem } from "@/config/projects";
+import { InvoiceWorkflowPreview } from "@/components/work/InvoiceWorkflowPreview";
 
 interface ProjectPosterCardProps {
   project: ProjectItem;
@@ -53,6 +54,7 @@ export function ProjectPosterCard({
   className = "",
 }: ProjectPosterCardProps) {
   const isArchitecture = project.status === "Architecture Preview";
+  const isInvoice = project.slug === "ai-invoice-processing-lab";
 
   return (
     <article className={`work-project-item flex flex-col ${className}`}>
@@ -74,7 +76,9 @@ export function ProjectPosterCard({
         </div>
 
         <div className="work-image-mask relative w-full aspect-video bg-offwhite overflow-hidden">
-          {project.image && !isArchitecture ? (
+          {isInvoice ? (
+            <InvoiceWorkflowPreview />
+          ) : project.image && !isArchitecture ? (
             <Image
               src={project.image}
               alt={`${project.title} — ${project.category} website preview`}

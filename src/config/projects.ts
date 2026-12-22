@@ -243,6 +243,41 @@ export const projects: ProjectItem[] = [
     status: "Architecture Preview",
     featured: true,
   },
+  {
+    id: "07",
+    slug: "ai-invoice-processing-lab",
+    title: "AI Invoice Processing Lab",
+    subtitle: "INTELLIGENT DOCUMENT PROCESSING",
+    ctaHeading: "Need to automate invoice processing?",
+    category: "AI / Business Process Automation",
+    posterCategoryLabel: "07 / AUTOMATION",
+    filterCategories: ["Automation", "Custom Software"],
+    description:
+      "An n8n workflow that transforms uploaded PDF invoices into structured, validated business data using Gemini AI or local extraction rules.",
+    overview:
+      "A document processing demonstration built to reduce manual invoice data entry. A PDF upload form feeds text into a dual-mode extraction workflow, returning supplier details, invoice identifiers, dates, currency, subtotal, tax and total in structured JSON and a readable results page.",
+    challenge:
+      "Invoices arrive in different layouts, and manually transcribing their information can introduce missing fields, incorrect dates and calculation errors. Businesses need a reviewable result without automatically treating extracted data as approved.",
+    solution:
+      "Built an 18-node self-hosted n8n workflow with native PDF text extraction, deterministic local rules, optional Gemini-powered structured extraction, an offline fallback for AI errors, and a validation gate that flags incomplete or inconsistent results for human review.",
+    features: [
+      "Text-based PDF invoice upload",
+      "Gemini AI or offline extraction",
+      "Structured JSON invoice data",
+      "Required-field and date validation",
+      "Subtotal, tax and total reconciliation",
+      "Error fallback and human review",
+      "Readable processing results",
+    ],
+    technologies: ["n8n", "Google Gemini", "JavaScript", "PDF Text Extraction", "JSON"],
+    imageWidth: 1920,
+    imageHeight: 1080,
+    browserLabel: "n8n / Invoice Processing Lab",
+    caseStudyUrl: "/work/ai-invoice-processing-lab",
+    status: "Demonstration",
+    featured: true,
+  },
+
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
