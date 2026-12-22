@@ -5,10 +5,13 @@ export type WorkFilterCategory =
   | "Custom Software"
   | "Automation";
 
+export type ProjectKind = "website" | "n8n" | "software";
+
 export type ProjectStatus = "Live Website" | "Architecture Preview" | "Demonstration";
 
 export interface ProjectItem {
   id: string;
+  kind: ProjectKind;
   slug: string;
   title: string;
   subtitle: string;
@@ -43,6 +46,7 @@ export const workFilterCategories: WorkFilterCategory[] = [
 export const projects: ProjectItem[] = [
   {
     id: "01",
+    kind: "website",
     slug: "zync-studio",
     title: "Zync Studio",
     subtitle: "CREATIVE AGENCY PORTFOLIO",
@@ -67,6 +71,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "02",
+    kind: "website",
     slug: "jivani-skin-clinic",
     title: "Jivani Skin Clinic",
     subtitle: "CLINICAL WEBSITE PLATFORM",
@@ -101,6 +106,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "03",
+    kind: "website",
     slug: "praval-jewels",
     title: "Praval Jewels",
     subtitle: "LUXURY JEWELLERY WEBSITE",
@@ -135,6 +141,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "04",
+    kind: "website",
     slug: "ryqon-digitals",
     title: "Ryqon Digitals",
     subtitle: "DIGITAL AGENCY PLATFORM",
@@ -169,6 +176,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "05",
+    kind: "website",
     slug: "mahadev-fitness-gym",
     title: "Mahadev Fitness Gym",
     subtitle: "FITNESS WEBSITE PLATFORM",
@@ -204,6 +212,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "06",
+    kind: "software",
     slug: "qr-cafe-dine-management",
     title: "QR Cafe & Dine Management",
     subtitle: "QR ORDERING SYSTEM",
@@ -245,13 +254,14 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "07",
+    kind: "n8n",
     slug: "ai-invoice-processing-lab",
     title: "AI Invoice Processing Lab",
     subtitle: "INTELLIGENT DOCUMENT PROCESSING",
     ctaHeading: "Need to automate invoice processing?",
-    category: "AI / Business Process Automation",
-    posterCategoryLabel: "07 / AUTOMATION",
-    filterCategories: ["Automation", "Custom Software"],
+    category: "n8n Workflow / Intelligent Document Processing",
+    posterCategoryLabel: "07 / N8N WORKFLOW",
+    filterCategories: ["Automation"],
     description:
       "An n8n workflow that transforms uploaded PDF invoices into structured, validated business data using Gemini AI or local extraction rules.",
     overview:

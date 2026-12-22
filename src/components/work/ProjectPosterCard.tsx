@@ -55,6 +55,7 @@ export function ProjectPosterCard({
 }: ProjectPosterCardProps) {
   const isArchitecture = project.status === "Architecture Preview";
   const isInvoice = project.slug === "ai-invoice-processing-lab";
+  const isN8n = project.kind === "n8n";
 
   return (
     <article className={`work-project-item flex flex-col ${className}`}>
@@ -111,6 +112,11 @@ export function ProjectPosterCard({
               {project.title}
             </Link>
           </h3>
+          {isN8n && (
+            <span className="shrink-0 border border-crimson/30 px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-crimson">
+              n8n workflow
+            </span>
+          )}
         </div>
 
         <div className="border-t border-mint/30 pt-3 flex flex-wrap items-center justify-between gap-4">
@@ -118,7 +124,7 @@ export function ProjectPosterCard({
             href={project.caseStudyUrl}
             className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-charcoal hover:text-crimson transition-colors"
           >
-            <span>View Project</span>
+            <span>{isN8n ? "View Workflow" : "View Project"}</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
 

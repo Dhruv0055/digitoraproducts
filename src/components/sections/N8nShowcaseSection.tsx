@@ -30,14 +30,23 @@ export function N8nShowcaseSection() {
             </p>
           </div>
 
-          <Link
-            href="/n8n-nodes"
-            className="inline-flex items-center gap-2.5 self-start md:self-auto rounded-xl border border-mint/40 bg-mint/10 px-5 py-3 text-sm font-semibold text-mint transition-all hover:bg-mint hover:text-obsidian"
-          >
-            <Workflow className="h-4 w-4" aria-hidden="true" />
-            <span>Explore Custom n8n Nodes</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex shrink-0 flex-col items-start gap-3">
+            <Link
+              href="/work#n8n-workflows"
+              className="inline-flex min-h-[44px] items-center gap-2.5 rounded-xl border border-mint/40 bg-mint/10 px-5 py-3 text-sm font-semibold text-mint transition-all hover:bg-mint hover:text-obsidian"
+            >
+              <Workflow className="h-4 w-4" aria-hidden="true" />
+              <span>View n8n Workflow Projects</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/n8n-nodes"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-mint hover:underline underline-offset-4"
+            >
+              <span>Explore Custom n8n Nodes</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </ScrollReveal>
 
         <ScrollReveal variant="scale-in" delay={0.1}>

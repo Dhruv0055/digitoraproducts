@@ -8,7 +8,7 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { projects } from "@/config/projects";
 
 export function SelectedWorkSection() {
-  const featured = projects.filter((p) => p.featured).slice(0, 4);
+  const featured = projects.filter((p) => p.featured && p.kind === "website").slice(0, 4);
 
   return (
     <section
@@ -25,8 +25,7 @@ export function SelectedWorkSection() {
             <span className="text-mint">real businesses.</span>
           </h2>
           <p className="text-sm sm:text-base text-studio-muted">
-            Websites, custom software, and AI automation pipelines built to
-            convert and scale.
+            Selected website projects, designed to serve real business needs.
           </p>
         </ScrollReveal>
 
